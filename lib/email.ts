@@ -363,3 +363,29 @@ export async function sendVerificationEmail(
     });
   }
 }
+
+export async function sendMagicLinkEmail(email: string, url: string) {
+  if (!resend) {
+    console.log(`\n[magic-link] Sign in as ${email}:\n${url}\n`);
+    return;
+  }
+  const html = `
+    <div style="font-family: -apple-system, BlinkMacSystemFont, sans-serif; max-width: 480px; margin: 0 auto; padding: 24px;">
+      <h2 style="margin: 0 0 12px;">Sign in to Rattleskin &amp; OpenLuma</h2>
+      <p style="color: #555; line-height: 1.5;">Click the button below to sign in — no password needed. This link expires shortly.</p>
+      <p style="margin: 24px 0;">
+        <a href="${url}" style="display: inline-block; background: #111; color: #fff; text-decoration: none; padding: 12px 20px; border-radius: 6px; font-weight: 500;">Sign in with Magic Link</a>
+      </p>
+      <p style="color: #888; font-size: 12px; word-break: break-all;">Or copy this link: ${url}</p>
+    </div>
+  `;
+  await sendWithReliability(
+    {
+      from: fromEmail,
+      html,
+      subject: "Your magic sign-in link",
+      to: email,
+    },
+    `magic-link:${email}:${url.slice(-24)}`
+  );
+}

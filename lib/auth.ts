@@ -1,11 +1,12 @@
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { APIError, createAuthMiddleware } from "better-auth/api";
+import { magicLink } from "better-auth/plugins";
 import { cache } from "react";
 import { createRateLimitStorage } from "./auth-rate-limit-storage";
 import { db } from "./db";
 import { account, session, user, verification } from "./db/schema";
-import { sendVerificationEmail } from "./email";
+import { sendMagicLinkEmail, sendVerificationEmail } from "./email";
 import { redis } from "./redis";
 import { uploadedImageUrl } from "./validators/image";
 
@@ -60,6 +61,13 @@ export const auth = betterAuth({
       }
     }),
   },
+  plugins: [
+    magicLink({
+      sendMagicLink: async ({ email, url }) => {
+        await sendMagicLinkEmail(email, url);
+      },
+    }),
+  ],
   // No secondaryStorage: sessions are read from Postgres only. A Redis session
   // cache served revoked sessions whenever a cache delete failed.
   rateLimit: {
@@ -77,6 +85,13 @@ export const auth = betterAuth({
     window: 10,
   },
   socialProviders: {
+    github: {
+      clientId: process.env.GITHUB_CLIENT_ID ?? "",
+      clientSecret: process.env.GITHUB_CLIENT_SECRET ?? "",
+      enabled: !!(
+        process.env.GITHUB_CLIENT_ID && process.env.GITHUB_CLIENT_SECRET
+      ),
+    },
     google: {
       clientId: process.env.GOOGLE_CLIENT_ID ?? "",
       clientSecret: process.env.GOOGLE_CLIENT_SECRET ?? "",
