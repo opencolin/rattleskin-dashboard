@@ -1,0 +1,43 @@
+Dockerfile
+  s_75b3f378e71be3::t_ce7310a5f8d019 1-15
+app/(auth)/sign-in/page.tsx
+  s_75b3f378e71be3::t_a844b2a127fb3b 3-4,23-45,48,51,61,63,69,74-76,98-116,140-162,176,182-183,186-288,292,295-297,299,301
+bun.lock
+  s_75b3f378e71be3::t_d5917ec10e07b7 46,84,329,331,333,335,337,339,341,343,345,347,349,351,353,355,357,359,361,363,365,367,369,371,373,375,377,379,407,409,411,413,415,417,419,421,423-447,665,1673,1937,2643
+lib/auth-client.ts
+  s_75b3f378e71be3::t_c2b929775013c8 3,8-10
+lib/auth.ts
+  s_75b3f378e71be3::t_3e82d15a448f65 4,9,64-70,88-94
+lib/email.ts
+  s_75b3f378e71be3::t_8ddbeb9a92375b 366-391
+package.json
+  s_75b3f378e71be3::t_aca77b82306e37 59,79
+render.yaml
+  s_75b3f378e71be3::t_dab66238fcc7f3 1-38
+AGENTS.md
+  s_f5f1d40a321430::t_e4a493cc6976e0 3-8,209-216
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "aaa98c4e1a11db18acab22ed12e1caaec679961a",
+  "prompts": {},
+  "sessions": {
+    "s_75b3f378e71be3": {
+      "agent_id": {
+        "tool": "windsurf",
+        "id": "plaid-shawl",
+        "model": "unknown"
+      },
+      "human_author": "opencolin <colin@lowenberg.org>"
+    },
+    "s_f5f1d40a321430": {
+      "agent_id": {
+        "tool": "devin",
+        "id": "s_f5f1d40a321430",
+        "model": "unknown"
+      },
+      "human_author": "opencolin <colin@lowenberg.org>"
+    }
+  }
+}
