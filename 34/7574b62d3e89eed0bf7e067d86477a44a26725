@@ -1,0 +1,39 @@
+app/(dashboard)/dashboard/events/new/page.tsx
+  s_75b3f378e71be3::t_0c67705eb16bd2 7
+app/(dashboard)/dashboard/events/page.tsx
+  s_75b3f378e71be3::t_cf4ab5afdfd97a 96,135,140,149
+app/(dashboard)/dashboard/page.tsx
+  s_75b3f378e71be3::t_516981909ffcd7 89,91,95,139,144
+app/(public)/events/page.tsx
+  s_75b3f378e71be3::t_b74cd148e4da2d 19,27,108,124,127
+app/layout.tsx
+  s_75b3f378e71be3::t_501aeff8fc22da 50,52
+components/events/event-filters.tsx
+  s_75b3f378e71be3::t_7c90cd44b1809d 49
+components/layout/app-sidebar.tsx
+  s_75b3f378e71be3::t_970381f80fc78f 36-37,97
+components/layout/dashboard-header.tsx
+  s_75b3f378e71be3::t_abf0d74aae81db 23
+components/layout/footer.tsx
+  s_75b3f378e71be3::t_d56b198de1c927 13,116
+components/layout/header.tsx
+  s_75b3f378e71be3::t_a5e0e1a816a889 13
+components/layout/hero-section.tsx
+  s_75b3f378e71be3::t_42507e3c9e1162 61,84
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "347574b62d3e89eed0bf7e067d86477a44a26725",
+  "prompts": {},
+  "sessions": {
+    "s_75b3f378e71be3": {
+      "agent_id": {
+        "tool": "windsurf",
+        "id": "plaid-shawl",
+        "model": "unknown"
+      },
+      "human_author": "opencolin <colin@lowenberg.org>"
+    }
+  }
+}
