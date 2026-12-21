@@ -266,89 +266,42 @@ export default async function PublicEventBySlugPage({
       ) : null}
 
       {event.coverImage ? (
-        <div className="relative mb-8 scale-corner overflow-hidden rounded-xl border border-border bg-card">
+        <div className="mx-auto mb-8 max-w-xl overflow-hidden rounded-xl border border-border bg-card shadow-lg">
           <Image
             alt={event.title}
             className="block h-auto w-full"
-            height={768}
+            height={1080}
             priority
-            sizes="(max-width: 896px) 100vw, 896px"
+            sizes="(max-width: 640px) 100vw, 576px"
             src={event.coverImage}
-            width={1024}
+            width={1080}
           />
-          <div className="pointer-events-none absolute inset-x-0 top-0 h-56 bg-gradient-to-b from-black/90 via-black/60 to-transparent" />
-          <div className="absolute inset-x-0 top-0 p-5 sm:p-7">
-            <div className="flex items-start justify-between gap-3">
-              <div className="min-w-0">
-                <div className="mb-3 flex flex-wrap items-center gap-2">
-                  <Badge
-                    variant={
-                      event.visibility === "public" ? "default" : "secondary"
-                    }
-                  >
-                    {event.visibility === "public" ? (
-                      <Globe className="mr-1 h-3 w-3" />
-                    ) : (
-                      <Lock className="mr-1 h-3 w-3" />
-                    )}
-                    {event.visibility === "public" ? "Public" : "Private"}
-                  </Badge>
-                  <Badge
-                    className="border-white/30 bg-black/50 text-white backdrop-blur-sm"
-                    variant="outline"
-                  >
-                    {event.type.replace("_", " ")}
-                  </Badge>
-                  {event.category ? (
-                    <Badge
-                      className="border-white/30 bg-black/50 text-white backdrop-blur-sm"
-                      variant="outline"
-                    >
-                      {event.category.name}
-                    </Badge>
-                  ) : null}
-                </div>
-                <h1 className="font-normal font-serif text-3xl text-white tracking-tight drop-shadow-sm sm:text-5xl">
-                  {event.title}
-                </h1>
-                <p className="mt-2 font-mono text-white/85 text-xs sm:text-sm">
-                  {formatInTimeZone(
-                    startTime,
-                    event.timezone,
-                    "EEE, MMM d · h:mm a zzz"
-                  )}
-                  {event.location ? ` · ${event.location}` : ""}
-                </p>
-              </div>
-              <CopyLinkButton url={`${appUrl}/e/${slug}`} />
-            </div>
-          </div>
         </div>
-      ) : (
-        <>
-          <div className="mb-4 flex items-center gap-2">
-            <Badge
-              variant={event.visibility === "public" ? "default" : "secondary"}
-            >
-              {event.visibility === "public" ? (
-                <Globe className="mr-1 h-3 w-3" />
-              ) : (
-                <Lock className="mr-1 h-3 w-3" />
-              )}
-              {event.visibility === "public" ? "Public" : "Private"}
-            </Badge>
-            <Badge variant="outline">{event.type.replace("_", " ")}</Badge>
-            {event.category ? (
-              <Badge variant="outline">{event.category.name}</Badge>
-            ) : null}
-          </div>
+      ) : null}
 
-          <div className="flex items-start justify-between gap-3">
-            <h1 className="font-bold text-4xl tracking-tight">{event.title}</h1>
-            <CopyLinkButton url={`${appUrl}/e/${slug}`} />
-          </div>
-        </>
-      )}
+      <div className="mb-4 flex items-center gap-2">
+        <Badge
+          variant={event.visibility === "public" ? "default" : "secondary"}
+        >
+          {event.visibility === "public" ? (
+            <Globe className="mr-1 h-3 w-3" />
+          ) : (
+            <Lock className="mr-1 h-3 w-3" />
+          )}
+          {event.visibility === "public" ? "Public" : "Private"}
+        </Badge>
+        <Badge variant="outline">{event.type.replace("_", " ")}</Badge>
+        {event.category ? (
+          <Badge variant="outline">{event.category.name}</Badge>
+        ) : null}
+      </div>
+
+      <div className="flex items-start justify-between gap-3">
+        <h1 className="font-normal font-serif text-4xl tracking-tight">
+          {event.title}
+        </h1>
+        <CopyLinkButton url={`${appUrl}/e/${slug}`} />
+      </div>
       <HoverCard>
         <HoverCardTrigger asChild>
           <Link

@@ -583,29 +583,15 @@ function OverviewTab({
         <div className="space-y-6 lg:col-span-3">
           {/* Cover image */}
           {event.coverImage ? (
-            <div className="relative scale-corner overflow-hidden rounded-xl border border-border bg-card">
+            <div className="mx-auto max-w-lg overflow-hidden rounded-xl border border-border bg-card">
               <Image
                 alt={event.title}
                 className="block h-auto w-full"
-                height={745}
-                sizes="(max-width: 1024px) 100vw, 60vw"
+                height={1080}
+                sizes="(max-width: 1024px) 100vw, 512px"
                 src={event.coverImage}
-                width={1024}
+                width={1080}
               />
-              <div className="pointer-events-none absolute inset-x-0 top-0 h-44 bg-gradient-to-b from-black/90 via-black/55 to-transparent" />
-              <div className="absolute inset-x-0 top-0 p-4 sm:p-6">
-                <h2 className="font-normal font-serif text-2xl text-white tracking-tight drop-shadow-sm sm:text-3xl">
-                  {event.title}
-                </h2>
-                <p className="mt-1.5 font-mono text-white/85 text-xs">
-                  {formatInTimeZone(
-                    startTime,
-                    event.timezone,
-                    "EEE, MMM d · h:mm a zzz"
-                  )}
-                  {event.location ? ` · ${event.location}` : ""}
-                </p>
-              </div>
             </div>
           ) : null}
 

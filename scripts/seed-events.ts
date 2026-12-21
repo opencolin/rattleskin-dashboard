@@ -136,7 +136,7 @@ const RICH_DESCRIPTION_DOC = {
 
 const EVENT_DATA = {
   capacity: 60,
-  coverImage: "/presets/rattle-rd-01.jpg",
+  coverImage: "/presets/rattle-rd-01-square.jpg",
   description:
     "A hands-on evening at Hacker House, Alamo Square, San Francisco (+ livestream) dissecting Rattle's MIR logic, AnTT's cubical tactics, and the verified AVX-512 zlib demo — followed by a live 60-minute Proof Jam.",
   endTime: new Date("2026-12-22T04:45:00Z"),
