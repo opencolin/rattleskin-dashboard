@@ -1,0 +1,25 @@
+emails/components/email-layout.tsx
+  s_75b3f378e71be3::t_9b4bd01249da6e 57,71,73,76
+emails/invitation-email.tsx
+  s_75b3f378e71be3::t_8a7157e27b20bd 35,42,63
+emails/verify-email.tsx
+  s_75b3f378e71be3::t_0cc282afc287cc 10,15-16,29
+lib/email.ts
+  s_75b3f378e71be3::t_bbca6ef986252c 14,150,353,373
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "26524237a92ad8a698bd551ec795c50d13cebe1b",
+  "prompts": {},
+  "sessions": {
+    "s_75b3f378e71be3": {
+      "agent_id": {
+        "tool": "windsurf",
+        "id": "plaid-shawl",
+        "model": "unknown"
+      },
+      "human_author": "opencolin <colin@lowenberg.org>"
+    }
+  }
+}
