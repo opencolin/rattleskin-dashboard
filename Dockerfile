@@ -6,7 +6,11 @@ RUN bun install --frozen-lockfile
 
 COPY . .
 ENV NEXT_TELEMETRY_DISABLED=1
-RUN bun run build
+RUN DATABASE_URL="postgres://build:build@localhost:5432/build" \
+    BETTER_AUTH_SECRET="build-time-placeholder-secret-32chars" \
+    BETTER_AUTH_URL="https://events.rattle.skin" \
+    NEXT_PUBLIC_APP_URL="https://events.rattle.skin" \
+    bun run build
 
 ENV NODE_ENV=production
 ENV PORT=3000
