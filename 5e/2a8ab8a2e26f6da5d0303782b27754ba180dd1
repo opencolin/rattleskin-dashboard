@@ -1,0 +1,19 @@
+app/(public)/e/[slug]/page.tsx
+  s_75b3f378e71be3::t_09e5ab77188ece 279-323
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5e2a8ab8a2e26f6da5d0303782b27754ba180dd1",
+  "prompts": {},
+  "sessions": {
+    "s_75b3f378e71be3": {
+      "agent_id": {
+        "tool": "windsurf",
+        "id": "plaid-shawl",
+        "model": "unknown"
+      },
+      "human_author": "opencolin <colin@lowenberg.org>"
+    }
+  }
+}
