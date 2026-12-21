@@ -69,7 +69,7 @@ const RICH_DESCRIPTION_DOC = {
           content: [
             {
               content: [
-                { marks: [{ type: "bold" }], text: "18:00", type: "text" },
+                { marks: [{ type: "bold" }], text: "17:00", type: "text" },
                 {
                   text: " — Doors, pizza, and pre-bootstrapped Rattle cloud sandboxes",
                   type: "text",
@@ -84,7 +84,7 @@ const RICH_DESCRIPTION_DOC = {
           content: [
             {
               content: [
-                { marks: [{ type: "bold" }], text: "18:30", type: "text" },
+                { marks: [{ type: "bold" }], text: "17:30", type: "text" },
                 {
                   text: " — Architecture walkthrough: Rattle MIR → AnTT → x86-model",
                   type: "text",
@@ -99,7 +99,7 @@ const RICH_DESCRIPTION_DOC = {
           content: [
             {
               content: [
-                { marks: [{ type: "bold" }], text: "19:15", type: "text" },
+                { marks: [{ type: "bold" }], text: "18:15", type: "text" },
                 { text: " — Lightning talks: ", type: "text" },
                 { marks: [{ type: "code" }], text: "proofloop", type: "text" },
                 {
@@ -116,7 +116,7 @@ const RICH_DESCRIPTION_DOC = {
           content: [
             {
               content: [
-                { marks: [{ type: "bold" }], text: "19:45", type: "text" },
+                { marks: [{ type: "bold" }], text: "18:45", type: "text" },
                 {
                   text: " — Live Proof Jam: verify a tiny parser or SIMD kernel in 60 min",
                   type: "text",
@@ -139,7 +139,7 @@ const EVENT_DATA = {
   coverImage: "/presets/rattle-rd-01-square.jpg",
   description:
     "A hands-on evening at Hacker House, Alamo Square, San Francisco (+ livestream) dissecting Rattle's MIR logic, AnTT's cubical tactics, and the verified AVX-512 zlib demo — followed by a live 60-minute Proof Jam.",
-  endTime: new Date("2026-12-22T04:45:00Z"),
+  endTime: new Date("2026-12-22T04:00:00Z"),
   hostId: HOST_ID,
   location: "Hacker House, Alamo Square, San Francisco",
   locationDetails:
@@ -147,7 +147,7 @@ const EVENT_DATA = {
   requiresApproval: true,
   richDescription: JSON.stringify(RICH_DESCRIPTION_DOC),
   slug: "rattle-rd-01",
-  startTime: new Date("2026-12-22T02:00:00Z"),
+  startTime: new Date("2026-12-22T01:00:00Z"),
   timezone: "America/Los_Angeles",
   title: "Rattle Research & Development Meeting",
   type: "hybrid" as const,
