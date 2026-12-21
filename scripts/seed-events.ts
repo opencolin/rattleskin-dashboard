@@ -217,13 +217,21 @@ async function seed() {
     })
     .onConflictDoNothing();
 
+  const [owner] = await db
+    .select({ id: user.id })
+    .from(user)
+    .where(eq(user.email, "colin@lowenberg.org"))
+    .limit(1);
+  const hostId = owner?.id ?? HOST_ID;
+
   await db
     .insert(events)
-    .values(EVENT_DATA)
+    .values({ ...EVENT_DATA, hostId })
     .onConflictDoUpdate({
       set: {
         description: EVENT_DATA.description,
         endTime: EVENT_DATA.endTime,
+        hostId,
         location: EVENT_DATA.location,
         locationDetails: EVENT_DATA.locationDetails,
         requiresApproval: EVENT_DATA.requiresApproval,

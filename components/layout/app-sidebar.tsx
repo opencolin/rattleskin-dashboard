@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-
+import { LogoIcon } from "@/components/logo";
 import {
   Sidebar,
   SidebarContent,
@@ -53,13 +53,15 @@ export function AppSidebar() {
           <SidebarMenuItem>
             <SidebarMenuButton asChild size="lg">
               <Link href="/dashboard">
-                <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-primary font-bold text-primary-foreground">
-                  OL
+                <div className="flex aspect-square size-8 items-center justify-center rounded-lg border border-primary/40 bg-primary/10">
+                  <LogoIcon className="size-5" />
                 </div>
                 <div className="grid flex-1 text-left text-sm leading-tight">
-                  <span className="truncate font-semibold">OpenLuma</span>
-                  <span className="truncate text-muted-foreground text-xs">
-                    Event Platform
+                  <span className="truncate font-mono font-semibold">
+                    rattleskin
+                  </span>
+                  <span className="truncate font-mono text-muted-foreground text-xs">
+                    rattle.skin
                   </span>
                 </div>
               </Link>

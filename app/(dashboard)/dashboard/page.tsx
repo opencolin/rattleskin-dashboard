@@ -110,7 +110,7 @@ export default async function DashboardPage() {
       <div>
         <h1 className="font-bold text-3xl tracking-tight">Dashboard</h1>
         <p className="text-muted-foreground">
-          Welcome back, {session.user.name}!
+          Welcome back, {session.user.name || session.user.email.split("@")[0]}!
         </p>
       </div>
 
