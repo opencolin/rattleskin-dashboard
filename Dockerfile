@@ -16,4 +16,4 @@ ENV NODE_ENV=production
 ENV PORT=3000
 EXPOSE 3000
 
-CMD ["sh", "-c", "bunx drizzle-kit push --force && bun run start -- -H 0.0.0.0 -p ${PORT:-3000}"]
+CMD ["sh", "-c", "bunx drizzle-kit push --force && bun run scripts/seed-events.ts && bun run start -- -H 0.0.0.0 -p ${PORT:-3000}"]
