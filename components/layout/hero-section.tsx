@@ -61,7 +61,7 @@ export function HeroSection() {
 
       <div className="mx-auto w-full max-w-[1160px] px-5">
         <div className="flex flex-col items-start">
-          <p className="mb-5 font-mono text-primary text-xs uppercase tracking-[0.14em]">
+          <p className="mb-5 font-medium font-mono text-foreground text-sm uppercase tracking-[0.12em] [text-shadow:0_1px_12px_var(--background)]">
             ◈◈◈ Rattleskin Meetings &amp; Proof Jams · rattle.skin
           </p>
 
@@ -70,10 +70,9 @@ export function HeroSection() {
             <em className="text-primary italic">Prove yours with Rattle.</em>
           </h1>
 
-          <p className="mt-6 max-w-2xl text-base text-muted-foreground leading-relaxed sm:text-lg">
-            In-person &amp; livestreamed Rattle meetups, weekend Proof Jams, and
-            live AnTT spec workshops. Skip the 5-hour bootstrap, write real
-            contracts, and verify code down to x86-64 machine bytes.
+          <p className="mt-6 max-w-xl font-medium text-foreground text-lg leading-snug [text-shadow:0_1px_14px_var(--background)] sm:text-xl">
+            In-person &amp; livestreamed Rattle meetings, Proof Jams, and live
+            AnTT spec workshops.
           </p>
 
           <div className="mt-9 flex flex-wrap items-center gap-3">
