@@ -11,8 +11,7 @@ const apiKey = process.env.RESEND_API_KEY;
 export const resend = apiKey ? new Resend(apiKey) : null;
 
 const appUrl = getAppUrl();
-const fromEmail =
-  process.env.EMAIL_FROM ?? "OpenLuma <noreply@openluma.nishitbaria.pro>";
+const fromEmail = process.env.EMAIL_FROM ?? "Rattleskin <noreply@rattle.skin>";
 
 type EmailPayload = Parameters<NonNullable<typeof resend>["emails"]["send"]>[0];
 type EmailSendResult = Awaited<
@@ -148,7 +147,7 @@ function generateICS(event: {
   return [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//OpenLuma//Event//EN",
+    "PRODID:-//Rattleskin//Meeting//EN",
     "METHOD:PUBLISH",
     "BEGIN:VEVENT",
     `DTSTART:${formatDate(event.startTime)}`,
@@ -351,7 +350,7 @@ export async function sendVerificationEmail(
     {
       from: fromEmail,
       html,
-      subject: "Verify your email for OpenLuma",
+      subject: "Verify your email for Rattleskin",
       to,
     },
     `verify-${token}`
@@ -371,7 +370,7 @@ export async function sendMagicLinkEmail(email: string, url: string) {
   }
   const html = `
     <div style="font-family: -apple-system, BlinkMacSystemFont, sans-serif; max-width: 480px; margin: 0 auto; padding: 24px;">
-      <h2 style="margin: 0 0 12px;">Sign in to Rattleskin &amp; OpenLuma</h2>
+      <h2 style="margin: 0 0 12px;">Sign in to Rattleskin</h2>
       <p style="color: #555; line-height: 1.5;">Click the button below to sign in — no password needed. This link expires shortly.</p>
       <p style="margin: 24px 0;">
         <a href="${url}" style="display: inline-block; background: #111; color: #fff; text-decoration: none; padding: 12px 20px; border-radius: 6px; font-weight: 500;">Sign in with Magic Link</a>
