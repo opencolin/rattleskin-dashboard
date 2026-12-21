@@ -11,10 +11,10 @@ const MAIN_SITE =
 
 export const navLinks = [
   { external: false, href: "/events", label: "Meetings" },
-  { external: true, href: `${MAIN_SITE}/#queue`, label: "Review Queue" },
-  { external: true, href: `${MAIN_SITE}/#repos`, label: "Watched Repos" },
+  { external: true, href: `${MAIN_SITE}/#queue`, label: "Reviews" },
+  { external: true, href: `${MAIN_SITE}/#repos`, label: "Repos" },
   { external: true, href: `${MAIN_SITE}/#projects`, label: "Projects" },
-  { external: true, href: `${MAIN_SITE}/#digest`, label: "Daily Digest" },
+  { external: true, href: `${MAIN_SITE}/#digest`, label: "Digests" },
 ];
 
 export function Header() {
@@ -36,7 +36,7 @@ export function Header() {
             {navLinks.map((link) =>
               link.external ? (
                 <a
-                  className="text-[13px] text-muted-foreground transition-colors hover:text-foreground"
+                  className="whitespace-nowrap text-[13px] text-muted-foreground transition-colors hover:text-foreground"
                   href={link.href}
                   key={link.label}
                 >
@@ -44,7 +44,7 @@ export function Header() {
                 </a>
               ) : (
                 <Link
-                  className="font-medium text-[13px] text-foreground transition-colors hover:text-primary"
+                  className="whitespace-nowrap font-medium text-[13px] text-foreground transition-colors hover:text-primary"
                   href={link.href}
                   key={link.label}
                 >
@@ -53,13 +53,13 @@ export function Header() {
               )
             )}
             <a
-              className="rounded border border-border px-2 py-0.5 font-mono text-[11px] text-muted-foreground transition-colors hover:border-primary/50 hover:text-foreground"
+              className="whitespace-nowrap rounded border border-border px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground transition-colors hover:border-primary/50 hover:text-foreground"
               href={`${MAIN_SITE}/feed.xml`}
             >
               RSS
             </a>
             <a
-              className="rounded border border-primary/40 bg-primary/10 px-2 py-0.5 font-mono text-[11px] text-primary transition-colors hover:bg-primary/20"
+              className="whitespace-nowrap rounded border border-primary/40 bg-primary/10 px-1.5 py-0.5 font-mono text-[10px] text-primary transition-colors hover:bg-primary/20"
               href={`${MAIN_SITE}/mcp`}
             >
               MCP
@@ -80,7 +80,7 @@ export function Header() {
               className="rounded border border-border bg-card px-3 py-1 font-mono text-foreground text-xs transition-colors hover:border-primary/60"
               href="/sign-in"
             >
-              Sign In
+              Login
             </Link>
           )}
         </div>
