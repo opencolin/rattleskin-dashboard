@@ -276,51 +276,52 @@ export default async function PublicEventBySlugPage({
             src={event.coverImage}
             width={1024}
           />
-          <div className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-black/75 via-black/35 to-transparent" />
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-black/90 via-black/55 to-transparent" />
-          <div className="absolute inset-x-0 top-0 flex items-center justify-between gap-2 p-4 sm:p-6">
-            <div className="flex flex-wrap items-center gap-2">
-              <Badge
-                variant={
-                  event.visibility === "public" ? "default" : "secondary"
-                }
-              >
-                {event.visibility === "public" ? (
-                  <Globe className="mr-1 h-3 w-3" />
-                ) : (
-                  <Lock className="mr-1 h-3 w-3" />
-                )}
-                {event.visibility === "public" ? "Public" : "Private"}
-              </Badge>
-              <Badge
-                className="border-white/30 bg-black/50 text-white backdrop-blur-sm"
-                variant="outline"
-              >
-                {event.type.replace("_", " ")}
-              </Badge>
-              {event.category ? (
-                <Badge
-                  className="border-white/30 bg-black/50 text-white backdrop-blur-sm"
-                  variant="outline"
-                >
-                  {event.category.name}
-                </Badge>
-              ) : null}
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-56 bg-gradient-to-b from-black/90 via-black/60 to-transparent" />
+          <div className="absolute inset-x-0 top-0 p-5 sm:p-7">
+            <div className="flex items-start justify-between gap-3">
+              <div className="min-w-0">
+                <div className="mb-3 flex flex-wrap items-center gap-2">
+                  <Badge
+                    variant={
+                      event.visibility === "public" ? "default" : "secondary"
+                    }
+                  >
+                    {event.visibility === "public" ? (
+                      <Globe className="mr-1 h-3 w-3" />
+                    ) : (
+                      <Lock className="mr-1 h-3 w-3" />
+                    )}
+                    {event.visibility === "public" ? "Public" : "Private"}
+                  </Badge>
+                  <Badge
+                    className="border-white/30 bg-black/50 text-white backdrop-blur-sm"
+                    variant="outline"
+                  >
+                    {event.type.replace("_", " ")}
+                  </Badge>
+                  {event.category ? (
+                    <Badge
+                      className="border-white/30 bg-black/50 text-white backdrop-blur-sm"
+                      variant="outline"
+                    >
+                      {event.category.name}
+                    </Badge>
+                  ) : null}
+                </div>
+                <h1 className="font-normal font-serif text-3xl text-white tracking-tight drop-shadow-sm sm:text-5xl">
+                  {event.title}
+                </h1>
+                <p className="mt-2 font-mono text-white/85 text-xs sm:text-sm">
+                  {formatInTimeZone(
+                    startTime,
+                    event.timezone,
+                    "EEE, MMM d · h:mm a zzz"
+                  )}
+                  {event.location ? ` · ${event.location}` : ""}
+                </p>
+              </div>
+              <CopyLinkButton url={`${appUrl}/e/${slug}`} />
             </div>
-            <CopyLinkButton url={`${appUrl}/e/${slug}`} />
-          </div>
-          <div className="absolute inset-x-0 bottom-0 p-5 sm:p-7">
-            <h1 className="font-normal font-serif text-3xl text-white tracking-tight drop-shadow-sm sm:text-5xl">
-              {event.title}
-            </h1>
-            <p className="mt-2 font-mono text-white/85 text-xs sm:text-sm">
-              {formatInTimeZone(
-                startTime,
-                event.timezone,
-                "EEE, MMM d · h:mm a zzz"
-              )}
-              {event.location ? ` · ${event.location}` : ""}
-            </p>
           </div>
         </div>
       ) : (
