@@ -71,20 +71,25 @@ const RICH_DESCRIPTION_DOC = {
           "17:40",
           "Saad Fikri (live from Morocco): Remote demo of rattle-mac, rattle-fmt, rattle-vscode & rattle-proof-coverage",
         ],
-        ["17:55", "Luke Curley: Rind, klaw & rust2"],
+        ["17:50", "Luke Curley: Rind, klaw & rust2"],
         [
-          "18:10",
+          "18:00",
+          "Sean Smith: Formal verification for the AI code review bottleneck",
+        ],
+        ["18:10", "Sujay Jayakar: Live Q&A on Rattle & community feedback"],
+        [
+          "18:25",
           "Ari Lerner (tinymachines / mvm): Live microVM demo + Q&A — boot from a signed kernel bundle, verify the audit log, flip one byte, and inspect the signed refusal receipt",
         ],
         [
-          "18:20",
+          "18:35",
           "Harsh Gupta (TheoricLabs): 10-minute talk + demo — using formal methods to build hardware simulators",
         ],
         [
-          "18:35",
-          "Sean Smith: Formal verification for the AI code review bottleneck, followed by community demos & Q&A",
+          "18:45",
+          "Yoshiki Takashima (Pramaana Labs): 10-minute talk on Pramaana's verifiable AI system",
         ],
-        ["18:45", "Live 60-minute Proof Jam"],
+        ["18:55", "Live Proof Jam"],
         ["19:45", "Proof Jam Show & Tell + Wrap-Up"],
       ].map(([time, label]) => ({
         content: [
@@ -108,7 +113,7 @@ const EVENT_DATA = {
   capacity: 60,
   coverImage: "/presets/rattle-rd-01-square.jpg",
   description:
-    "A hands-on evening at Hacker House, Alamo Square, San Francisco (+ livestream) with Rattle 101, formal verification talks and demos, and a live 60-minute Proof Jam with show and tell.",
+    "A hands-on evening at Hacker House, Alamo Square, San Francisco (+ livestream) with Rattle 101, formal verification talks and demos, and a live Proof Jam with show and tell.",
   endTime: new Date("2026-12-22T04:00:00Z"),
   hostId: HOST_ID,
   location: "Hacker House, Alamo Square, San Francisco",
