@@ -1,0 +1,31 @@
+app/(public)/page.tsx
+  s_75b3f378e71be3::t_285e7c4726fd5e 2,4,7-9,11,24-31,33-53,56-61,63-65,67-71
+app/globals.css
+  s_75b3f378e71be3::t_38ddfec3bcf53e 13-14,57,136-154,161-168,170-172,198-216,222-229,232-234
+app/layout.tsx
+  s_75b3f378e71be3::t_21788506102839 10-14,30-36,38-39,42-43,45-46,49-50,52,60-66,103-104,115,125,127
+components/layout/footer.tsx
+  s_75b3f378e71be3::t_34658352a7f5cf 6-7,10-42,51-56,58-59,63-65,80,86-100,112-113,115-116
+components/layout/header.tsx
+  s_75b3f378e71be3::t_7614194623fb20 12-14,17,19-24,27-29,32-34,46,48,52-73,80
+components/layout/hero-section.tsx
+  s_75b3f378e71be3::t_075de947ef8346 3,7-8,10,12,14-15,17-20,22,24-28,30-33,35-38,41-45,48,50-53
+components/logo.tsx
+  s_75b3f378e71be3::t_0643c3b05f5161 7,10,15-17,19-26,31,33-37,40-44
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d599a2f30c655007e39bece64b62adb8ba6a832e",
+  "prompts": {},
+  "sessions": {
+    "s_75b3f378e71be3": {
+      "agent_id": {
+        "tool": "windsurf",
+        "id": "plaid-shawl",
+        "model": "unknown"
+      },
+      "human_author": "opencolin <colin@lowenberg.org>"
+    }
+  }
+}
