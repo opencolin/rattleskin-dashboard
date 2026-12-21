@@ -3,7 +3,12 @@
 import {
   Bot,
   Calendar,
+  CircleDot,
+  FolderGit2,
+  GitPullRequest,
+  Layers,
   LayoutDashboard,
+  Newspaper,
   Plus,
   Search,
   Settings,
@@ -36,6 +41,43 @@ const eventItems = [
   { icon: Calendar, title: "My Meetings", url: "/dashboard/events" },
   { icon: Plus, title: "Create Meeting", url: "/dashboard/events/new" },
   { icon: Search, title: "Discover", url: "/events" },
+];
+
+const MAIN_SITE = (
+  process.env.NEXT_PUBLIC_RATTLESKIN_URL ?? "https://rattle.skin"
+).replace(/\/+$/, "");
+
+const rattleskinItems = [
+  {
+    external: true,
+    icon: GitPullRequest,
+    title: "Pull Requests",
+    url: `${MAIN_SITE}/?kind=pr#queue`,
+  },
+  {
+    external: true,
+    icon: CircleDot,
+    title: "Issues",
+    url: `${MAIN_SITE}/?kind=issue#queue`,
+  },
+  {
+    external: true,
+    icon: FolderGit2,
+    title: "Watched Repos",
+    url: `${MAIN_SITE}/#repos`,
+  },
+  {
+    external: true,
+    icon: Layers,
+    title: "Projects",
+    url: `${MAIN_SITE}/#projects`,
+  },
+  {
+    external: false,
+    icon: Newspaper,
+    title: "Daily Digest",
+    url: "/dashboard/digest",
+  },
 ];
 
 const settingsItems = [
@@ -116,6 +158,35 @@ export function AppSidebar() {
                       <item.icon />
                       <span>{item.title}</span>
                     </Link>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              ))}
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+
+        <SidebarGroup>
+          <SidebarGroupLabel>Rattleskin</SidebarGroupLabel>
+          <SidebarGroupContent>
+            <SidebarMenu className="gap-1">
+              {rattleskinItems.map((item) => (
+                <SidebarMenuItem key={item.title}>
+                  <SidebarMenuButton
+                    asChild
+                    isActive={!item.external && pathname === item.url}
+                    tooltip={item.title}
+                  >
+                    {item.external ? (
+                      <a href={item.url}>
+                        <item.icon />
+                        <span>{item.title}</span>
+                      </a>
+                    ) : (
+                      <Link href={item.url}>
+                        <item.icon />
+                        <span>{item.title}</span>
+                      </Link>
+                    )}
                   </SidebarMenuButton>
                 </SidebarMenuItem>
               ))}
