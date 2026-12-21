@@ -1,5 +1,6 @@
+import { eq } from "drizzle-orm";
 import { db } from "../lib/db";
-import { events, user } from "../lib/db/schema";
+import { eventQuestions, events, user } from "../lib/db/schema";
 
 const HOST_ID = "rattleskin-host";
 
@@ -22,6 +23,58 @@ const EVENT_DATA = {
   type: "hybrid" as const,
   visibility: "public" as const,
 };
+
+const APPLICATION_QUESTIONS = [
+  {
+    id: "rattle-rd-01-q1",
+    label: "Name (or nickname)",
+    order: 0,
+    required: true,
+    type: "text" as const,
+  },
+  {
+    id: "rattle-rd-01-q2",
+    label: "Company / University",
+    order: 1,
+    required: true,
+    type: "company" as const,
+  },
+  {
+    id: "rattle-rd-01-q3",
+    label: "GitHub URL or handle",
+    order: 2,
+    required: false,
+    type: "social_profile" as const,
+  },
+  {
+    id: "rattle-rd-01-q4",
+    label: "LinkedIn URL",
+    order: 3,
+    required: false,
+    type: "social_profile" as const,
+  },
+  {
+    id: "rattle-rd-01-q5",
+    label: "X (Twitter) handle",
+    order: 4,
+    required: false,
+    type: "social_profile" as const,
+  },
+  {
+    id: "rattle-rd-01-q6",
+    label: "Topic of a talk you'd like to present (optional)",
+    order: 5,
+    required: false,
+    type: "paragraph" as const,
+  },
+  {
+    id: "rattle-rd-01-q7",
+    label: "How did you receive this invite?",
+    order: 6,
+    required: true,
+    type: "text" as const,
+  },
+];
 
 async function seed() {
   await db
@@ -52,8 +105,33 @@ async function seed() {
       target: events.slug,
     });
 
+  const [ev] = await db
+    .select({ id: events.id })
+    .from(events)
+    .where(eq(events.slug, EVENT_DATA.slug))
+    .limit(1);
+
+  if (ev) {
+    await Promise.all(
+      APPLICATION_QUESTIONS.map((q) =>
+        db
+          .insert(eventQuestions)
+          .values({ ...q, eventId: ev.id })
+          .onConflictDoUpdate({
+            set: {
+              label: q.label,
+              order: q.order,
+              required: q.required,
+              type: q.type,
+            },
+            target: eventQuestions.id,
+          })
+      )
+    );
+  }
+
   console.log(
-    "Synced Rattle Research & Development Meeting (/e/rattle-rd-01)."
+    "Synced Rattle Research & Development Meeting (/e/rattle-rd-01) with 7 application questions."
   );
 }
 
