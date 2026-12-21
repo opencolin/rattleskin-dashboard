@@ -101,7 +101,7 @@ export default async function EventsPage() {
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
-        <h1 className="font-bold text-3xl tracking-tight">Meetings</h1>
+        <h1 className="font-bold text-3xl tracking-tight">My Meetings</h1>
         <Button asChild>
           <Link href="/dashboard/events/new">
             <Plus className="mr-2 h-4 w-4" />
