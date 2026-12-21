@@ -1,0 +1,39 @@
+app/(dashboard)/dashboard/issues/page.tsx
+  s_75b3f378e71be3::t_5d9244887c2969 1-21
+app/(dashboard)/dashboard/page.tsx
+  s_75b3f378e71be3::t_2b766a402eb1d8 164-165,172-173,180-181,188-189
+app/(dashboard)/dashboard/projects/page.tsx
+  s_75b3f378e71be3::t_fa16d9a5d4adfb 1-14
+app/(dashboard)/dashboard/prs/page.tsx
+  s_75b3f378e71be3::t_a22288ead9994a 1-21
+app/(dashboard)/dashboard/repos/page.tsx
+  s_75b3f378e71be3::t_f922f6071606f1 1-14
+app/api/rattle/[...path]/route.ts
+  s_75b3f378e71be3::t_00e95248b66ed7 1-52
+components/layout/app-sidebar.tsx
+  s_75b3f378e71be3::t_17bc41b57083bd 47,50,53,56,59,62,65,68
+components/rattle/projects-view.tsx
+  s_75b3f378e71be3::t_be45f4993c5f9e 1-249
+components/rattle/queue-view.tsx
+  s_75b3f378e71be3::t_f3880e49599d92 1-201
+components/rattle/repos-view.tsx
+  s_75b3f378e71be3::t_d01c155c6be3f3 1-169
+lib/rattleskin.ts
+  s_75b3f378e71be3::t_d8c33217319ce1 1-86
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "58710abc7d11337e422d100c5d52019d0872ed5b",
+  "prompts": {},
+  "sessions": {
+    "s_75b3f378e71be3": {
+      "agent_id": {
+        "tool": "windsurf",
+        "id": "plaid-shawl",
+        "model": "unknown"
+      },
+      "human_author": "opencolin <colin@lowenberg.org>"
+    }
+  }
+}
