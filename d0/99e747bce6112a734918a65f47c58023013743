@@ -1,0 +1,25 @@
+app/(dashboard)/dashboard/profile/profile-form.tsx
+  s_75b3f378e71be3::t_8426293f007047 29-57,61,73-99,145,178,185-187
+lib/validators/image.ts
+  s_75b3f378e71be3::t_0c0b6b44d4bddb 7-8,29-32
+public/presets/rattle-rd-01.svg
+  s_75b3f378e71be3::t_7d1bf42fff0975 1-84
+scripts/seed-events.ts
+  s_75b3f378e71be3::t_392999203dd5c6 139,217,226-231,239
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d099e747bce6112a734918a65f47c58023013743",
+  "prompts": {},
+  "sessions": {
+    "s_75b3f378e71be3": {
+      "agent_id": {
+        "tool": "windsurf",
+        "id": "plaid-shawl",
+        "model": "unknown"
+      },
+      "human_author": "opencolin <colin@lowenberg.org>"
+    }
+  }
+}
