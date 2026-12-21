@@ -22,6 +22,7 @@ const breadcrumbMap: Record<string, string> = {
   events: "Events",
   new: "Create Meeting",
   profile: "Profile",
+  "rattle-101": "Rattle 101",
   settings: "Settings",
   ticket: "My Ticket",
 };

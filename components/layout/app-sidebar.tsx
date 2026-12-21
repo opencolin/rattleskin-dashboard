@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  BookOpen,
   Bot,
   Calendar,
   CircleDot,
@@ -72,6 +73,12 @@ const navItems = [
     icon: Newspaper,
     title: "Daily Digest",
     url: "/dashboard/digest",
+  },
+  {
+    external: false,
+    icon: BookOpen,
+    title: "Rattle 101",
+    url: "/dashboard/rattle-101",
   },
   { external: false, icon: User, title: "Profile", url: "/dashboard/profile" },
   {
