@@ -392,9 +392,9 @@
 /* 1782 American Rattle Snake engraving hero backdrop (inverted in dark mode) */
 .rattle-hero-engraving {
   background: url("/presets/rattle-rd-01.jpg") center 46% / cover no-repeat;
-  filter: contrast(1.06) sepia(0.18);
+  filter: contrast(1.08) sepia(0.15);
   mix-blend-mode: multiply;
-  opacity: 0.13;
+  opacity: 0.2;
   mask-image: linear-gradient(
     to bottom,
     rgba(0, 0, 0, 0.9) 55%,
