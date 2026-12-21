@@ -1,0 +1,21 @@
+app/(dashboard)/dashboard/digest/page.tsx
+  s_75b3f378e71be3::t_75fe3838249db1 1-176
+components/layout/app-sidebar.tsx
+  s_75b3f378e71be3::t_5ac68eb4070b3c 6-9,11,46-82,163-191
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "495f4d7dd9c2552e2fbae2e1c1a26b6b71753772",
+  "prompts": {},
+  "sessions": {
+    "s_75b3f378e71be3": {
+      "agent_id": {
+        "tool": "windsurf",
+        "id": "plaid-shawl",
+        "model": "unknown"
+      },
+      "human_author": "opencolin <colin@lowenberg.org>"
+    }
+  }
+}
