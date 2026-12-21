@@ -1,66 +1,77 @@
 import type { Metadata } from "next";
-import { CtaSection } from "@/components/layout/cta-section";
-import { FeatureCards } from "@/components/layout/feature-cards";
+import Link from "next/link";
 import { HeroSection } from "@/components/layout/hero-section";
-import { HowItWorks } from "@/components/layout/how-it-works";
-import { PixelParagraph } from "@/components/ui/pixel-paragraph-words";
+import { Button } from "@/components/ui/button";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 
+const MAIN_SITE =
+  process.env.NEXT_PUBLIC_RATTLESKIN_URL ?? "https://rattle.skin";
+
 const HOME_DESCRIPTION =
-  "Run events end to end on OpenLuma: create them with AI, share a public page, collect RSVPs, send invitations, and check attendees in. All open source.";
+  "Meetups, Proof Jams, and community events for Anthropic's Rattle language on rattle.skin.";
 
 export const metadata: Metadata = buildPageMetadata({
   description: HOME_DESCRIPTION,
-  // `app/opengraph-image.tsx` lives on an ancestor segment, so it is dropped by
-  // this page's own `openGraph` unless pointed at explicitly.
   images: ["/opengraph-image"],
   path: "/",
-  // Title is intentionally omitted: the root layout supplies the default
-  // (untemplated) one, and setting it here would render "… · OpenLuma".
 });
 
 export default function HomePage() {
   return (
     <div>
-      {/* Hero */}
       <HeroSection />
 
-      {/* Features */}
-      <section className="border-t bg-muted/30 py-24" id="features">
-        <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mx-auto mb-16 max-w-2xl text-center">
-            <h2 className="font-bold text-3xl tracking-tight sm:text-4xl">
-              Everything you need to run events
+      <section className="py-16">
+        <div className="mx-auto grid w-full max-w-5xl grid-cols-1 gap-6 px-4 sm:px-6 md:grid-cols-3">
+          <div className="rounded-lg border border-border bg-card p-6">
+            <p className="font-mono text-primary text-xs uppercase tracking-wider">
+              ◈◈◈ Proof Jams
+            </p>
+            <h2 className="mt-2 font-normal font-serif text-2xl text-foreground">
+              Pre-bootstrapped sandboxes
             </h2>
-            <PixelParagraph
-              className="mt-4 text-muted-foreground"
-              font="circle"
-              pixelWordClassName="text-foreground"
-              pixelWords={["creation to check-in", "AI assistant"]}
-              text="From creation to check-in, OpenLuma handles the entire event lifecycle with modern tools and an AI assistant."
-            />
-          </div>
-          <FeatureCards />
-        </div>
-      </section>
-
-      {/* How it works */}
-      <section className="py-24">
-        <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mx-auto mb-16 max-w-2xl text-center">
-            <h2 className="font-bold text-3xl tracking-tight sm:text-4xl">
-              Up and running in minutes
-            </h2>
-            <p className="mt-4 text-muted-foreground">
-              No complex setup. No credit card required.
+            <p className="mt-2 text-muted-foreground text-sm leading-relaxed">
+              Every meetup includes cloud x86-64 Linux sandboxes with Rattle
+              &amp; AnTT pre-built so you spend the evening proving, not
+              compiling.
             </p>
           </div>
-          <HowItWorks />
+
+          <div className="rounded-lg border border-border bg-card p-6">
+            <p className="font-mono text-primary text-xs uppercase tracking-wider">
+              ◈◈ Shared Identity
+            </p>
+            <h2 className="mt-2 font-normal font-serif text-2xl text-foreground">
+              One passwordless login
+            </h2>
+            <p className="mt-2 text-muted-foreground text-sm leading-relaxed">
+              Sign in once with Magic Link, GitHub, or Google across both{" "}
+              <a className="text-primary underline" href={MAIN_SITE}>
+                rattle.skin
+              </a>{" "}
+              and community meetups.
+            </p>
+          </div>
+
+          <div className="rounded-lg border border-border bg-card p-6">
+            <p className="font-mono text-primary text-xs uppercase tracking-wider">
+              ◈ Host Local
+            </p>
+            <h2 className="mt-2 font-normal font-serif text-2xl text-foreground">
+              Run a chapter in your city
+            </h2>
+            <p className="mt-2 text-muted-foreground text-sm leading-relaxed">
+              Organize a local Rattle study group or virtual spec-review session
+              with built-in RSVPs, QR check-in, and calendar invites.
+            </p>
+            <div className="mt-4">
+              <Button asChild size="sm" variant="outline">
+                <Link href="/dashboard">Open Host Dashboard</Link>
+              </Button>
+            </div>
+          </div>
         </div>
       </section>
-
-      {/* Open source CTA */}
-      <CtaSection />
     </div>
   );
 }

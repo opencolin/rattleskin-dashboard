@@ -7,7 +7,11 @@ import {
   GeistPixelTriangle,
 } from "geist/font/pixel";
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import {
+  IBM_Plex_Mono,
+  IBM_Plex_Sans,
+  Instrument_Serif,
+} from "next/font/google";
 import { ThemeProvider } from "next-themes";
 import { extractRouterConfig } from "uploadthing/server";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -23,36 +27,43 @@ import { QueryProvider } from "@/providers/query-provider";
 import "./globals.css";
 import "streamdown/styles.css";
 
-const geistSans = Geist({
+const ibmPlexSans = IBM_Plex_Sans({
   subsets: ["latin"],
-  variable: "--font-geist-sans",
+  variable: "--font-ibm-sans",
+  weight: ["400", "500", "600", "700"],
 });
 
-const geistMono = Geist_Mono({
+const ibmPlexMono = IBM_Plex_Mono({
   subsets: ["latin"],
-  variable: "--font-geist-mono",
+  variable: "--font-ibm-mono",
+  weight: ["400", "500", "600"],
 });
 
-const SITE_NAME = "OpenLuma";
-const SITE_TITLE = "OpenLuma | Open Source Event Platform";
+const instrumentSerif = Instrument_Serif({
+  style: ["normal", "italic"],
+  subsets: ["latin"],
+  variable: "--font-instrument-serif",
+  weight: ["400"],
+});
+
+const SITE_NAME = "Rattleskin";
+const SITE_TITLE = "Rattleskin Events · rattle.skin";
 const SITE_DESCRIPTION =
-  "Create, manage, and discover events. Open source alternative to Luma with AI-powered event management, RSVPs, invitations, and check-in.";
+  "Meetups, Proof Jams, and community events for Anthropic's Rattle language. A single byte is deadly. Prove yours with Rattle.";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
   applicationName: SITE_NAME,
-  authors: [{ name: "Nishit Bariya", url: "https://github.com/Nishitbaria" }],
   creator: SITE_NAME,
   description: SITE_DESCRIPTION,
   keywords: [
-    "event management",
-    "event platform",
-    "open source",
-    "luma alternative",
-    "event RSVP",
-    "event invitations",
-    "event check-in",
-    "AI event creation",
+    "rattle language",
+    "rattleskin",
+    "formal verification",
+    "AnTT",
+    "proof jam",
+    "rattle meetup",
+    "rattle.skin",
   ],
   manifest: "/manifest.webmanifest",
   metadataBase: new URL(getAppUrl()),
@@ -89,8 +100,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { color: "#ffffff", media: "(prefers-color-scheme: light)" },
-    { color: "#0a0a0a", media: "(prefers-color-scheme: dark)" },
+    { color: "#f4f1ea", media: "(prefers-color-scheme: light)" },
+    { color: "#0c0e0c", media: "(prefers-color-scheme: dark)" },
   ],
 };
 
@@ -101,7 +112,7 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      className={`${geistSans.variable} ${geistMono.variable} ${GeistPixelSquare.variable} ${GeistPixelGrid.variable} ${GeistPixelCircle.variable} ${GeistPixelTriangle.variable} ${GeistPixelLine.variable} h-full antialiased`}
+      className={`${ibmPlexSans.variable} ${ibmPlexMono.variable} ${instrumentSerif.variable} ${GeistPixelSquare.variable} ${GeistPixelGrid.variable} ${GeistPixelCircle.variable} ${GeistPixelTriangle.variable} ${GeistPixelLine.variable} h-full antialiased`}
       lang="en"
       suppressHydrationWarning
     >
@@ -111,9 +122,9 @@ export default function RootLayout({
         <NextSSRPlugin routerConfig={extractRouterConfig(ourFileRouter)} />
         <ThemeProvider
           attribute="class"
-          defaultTheme="system"
+          defaultTheme="dark"
           disableTransitionOnChange
-          enableSystem
+          enableSystem={false}
         >
           <QueryProvider>
             <TooltipProvider>

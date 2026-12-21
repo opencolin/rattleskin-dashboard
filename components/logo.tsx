@@ -4,56 +4,43 @@ import { cn } from "@/lib/utils";
 export function LogoIcon({ className, ...props }: React.ComponentProps<"svg">) {
   return (
     <svg
+      aria-hidden="true"
       className={cn("size-6", className)}
       fill="none"
-      viewBox="0 0 24 24"
+      viewBox="0 0 28 28"
       xmlns="http://www.w3.org/2000/svg"
       {...props}
     >
-      <rect fill="currentColor" height="24" rx="6" width="24" />
       <path
-        d="M7 7v8h6"
-        stroke="var(--background, #fff)"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="2.5"
+        d="M14 2L25 14L14 26L3 14L14 2Z"
+        stroke="currentColor"
+        strokeWidth="1.5"
       />
-      <circle cx="18" cy="6" fill="currentColor" opacity="0.4" r="2.5" />
+      <path
+        d="M14 7L20 14L14 21L8 14L14 7Z"
+        fill="var(--primary)"
+        fillOpacity="0.22"
+        stroke="var(--primary)"
+        strokeWidth="1.2"
+      />
+      <circle cx="14" cy="14" fill="var(--primary)" r="2" />
     </svg>
   );
 }
 
-export function Logo({ className, ...props }: React.ComponentProps<"svg">) {
+export function Logo({ className, ...props }: React.ComponentProps<"span">) {
   return (
-    <svg
-      className={cn("h-5", className)}
-      fill="none"
-      viewBox="0 0 130 24"
-      xmlns="http://www.w3.org/2000/svg"
+    <span
+      className={cn(
+        "inline-flex items-center gap-2.5 font-medium font-mono text-foreground text-sm tracking-tight",
+        className
+      )}
       {...props}
     >
-      {/* Icon */}
-      <rect fill="currentColor" height="24" rx="6" width="24" />
-      <path
-        d="M7 7v8h6"
-        stroke="var(--background, #fff)"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="2.5"
-      />
-      <circle cx="18" cy="6" fill="currentColor" opacity="0.4" r="2.5" />
-
-      {/* Text */}
-      <text
-        fill="currentColor"
-        fontFamily="system-ui, -apple-system, sans-serif"
-        fontSize="16"
-        fontWeight="700"
-        x="30"
-        y="17.5"
-      >
-        OpenLuma
-      </text>
-    </svg>
+      <LogoIcon className="size-5 shrink-0" />
+      <span>
+        rattleskin <span className="text-muted-foreground">/ events</span>
+      </span>
+    </span>
   );
 }

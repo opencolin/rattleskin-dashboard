@@ -9,18 +9,29 @@ import { useScroll } from "@/hooks/use-scroll";
 import { authClient } from "@/lib/auth-client";
 import { cn } from "@/lib/utils";
 
+const MAIN_SITE =
+  process.env.NEXT_PUBLIC_RATTLESKIN_URL ?? "https://rattle.skin";
+
 export const navLinks = [
   {
+    external: false,
     href: "/events",
-    label: "Browse Events",
+    label: "Meetups",
   },
   {
-    href: "#features",
-    label: "Features",
+    external: true,
+    href: `${MAIN_SITE}/#queue`,
+    label: "Review Queue",
   },
   {
-    href: "#about",
-    label: "About",
+    external: true,
+    href: `${MAIN_SITE}/#projects`,
+    label: "Projects",
+  },
+  {
+    external: true,
+    href: `${MAIN_SITE}/#digest`,
+    label: "Digest",
   },
 ];
 
@@ -32,41 +43,41 @@ export function Header() {
   return (
     <header
       className={cn(
-        "sticky top-0 z-50 mx-auto w-full max-w-4xl border-transparent border-b md:rounded-md md:border md:transition-all md:ease-out",
+        "sticky top-0 z-50 w-full border-border/80 border-b bg-background/85 backdrop-blur-md transition-colors",
         {
-          "border-border bg-background/95 backdrop-blur-sm supports-[backdrop-filter]:bg-background/50 md:top-2 md:max-w-3xl md:shadow":
-            scrolled,
+          "bg-background/95": scrolled,
         }
       )}
     >
-      <nav
-        className={cn(
-          "flex h-14 w-full items-center justify-between px-4 md:h-12 md:transition-all md:ease-out",
-          {
-            "md:px-2": scrolled,
-          }
-        )}
-      >
-        <Link
-          className="rounded-md p-2 hover:bg-muted dark:hover:bg-muted/50"
-          href="/"
-        >
-          <Logo className="h-4" />
-        </Link>
-        <div className="hidden items-center gap-2 md:flex">
-          <div>
-            {navLinks.map((link) => (
-              <Button asChild key={link.label} size="sm" variant="ghost">
-                <Link href={link.href}>{link.label}</Link>
-              </Button>
-            ))}
+      <nav className="mx-auto flex h-14 w-full max-w-6xl items-center justify-between px-4 sm:px-6">
+        <div className="flex items-center gap-3">
+          <a
+            className="rounded-md py-1 transition-opacity hover:opacity-85"
+            href={MAIN_SITE}
+          >
+            <Logo />
+          </a>
+        </div>
+        <div className="hidden items-center gap-1.5 md:flex">
+          <div className="flex items-center gap-1">
+            {navLinks.map((link) =>
+              link.external ? (
+                <Button asChild key={link.label} size="sm" variant="ghost">
+                  <a href={link.href}>{link.label}</a>
+                </Button>
+              ) : (
+                <Button asChild key={link.label} size="sm" variant="ghost">
+                  <Link href={link.href}>{link.label}</Link>
+                </Button>
+              )
+            )}
           </div>
           {isAuthenticated ? (
             <Button asChild size="sm">
               <Link href="/dashboard">Dashboard</Link>
             </Button>
           ) : (
-            <Button asChild size="sm" variant="ghost">
+            <Button asChild size="sm" variant="outline">
               <Link href="/sign-in">Sign In</Link>
             </Button>
           )}
