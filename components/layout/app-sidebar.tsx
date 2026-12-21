@@ -10,7 +10,6 @@ import {
   LayoutDashboard,
   Newspaper,
   Plus,
-  Search,
   Settings,
   User,
 } from "lucide-react";
@@ -38,9 +37,8 @@ const overviewItems = [
 ];
 
 const eventItems = [
-  { icon: Calendar, title: "My Meetings", url: "/dashboard/events" },
+  { icon: Calendar, title: "Meetings", url: "/dashboard/events" },
   { icon: Plus, title: "Create Meeting", url: "/dashboard/events/new" },
-  { icon: Search, title: "Discover", url: "/events" },
 ];
 
 const MAIN_SITE = (
