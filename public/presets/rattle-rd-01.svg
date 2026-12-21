@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <pattern id="scales" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M24 0L48 24L24 48L0 24Z" stroke="#d97736" stroke-opacity="0.11" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="glow" cx="68%" cy="48%" r="48%">
+      <stop offset="0%" stop-color="#d97736" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#0c0e0c" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="#0c0e0c"/>
+  <rect width="1200" height="630" fill="url(#scales)"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <rect x="28" y="28" width="1144" height="574" rx="14" stroke="#242824" stroke-width="1.5"/>
+
+  <!-- Left editorial typography -->
+  <text x="84" y="138" fill="#d97736" font-family="ui-monospace, SFMono-Regular, monospace" font-size="18" letter-spacing="3">◈◈◈ RATTLESKIN · MEETING #01</text>
+  <text x="84" y="232" fill="#ede9df" font-family="Georgia, 'Times New Roman', serif" font-size="66">Rattle Research &amp;</text>
+  <text x="84" y="306" fill="#ede9df" font-family="Georgia, 'Times New Roman', serif" font-size="66">Development</text>
+  <text x="84" y="378" fill="#d97736" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="56">Meeting</text>
+
+  <line x1="84" y1="422" x2="540" y2="422" stroke="#242824" stroke-width="1.5"/>
+  <text x="84" y="468" fill="#ede9df" font-family="ui-monospace, SFMono-Regular, monospace" font-size="20">MON, DEC 21 · 18:00 PST</text>
+  <text x="84" y="502" fill="#a8a395" font-family="ui-monospace, SFMono-Regular, monospace" font-size="18">ALAMO SQUARE, SAN FRANCISCO + LIVESTREAM</text>
+  <text x="84" y="556" fill="#d97736" font-family="ui-monospace, SFMono-Regular, monospace" font-size="16" opacity="0.9">rattle.skin  ·  A single byte is deadly.</text>
+
+  <!-- Cute coiled rattlesnake mascot on the right -->
+  <g transform="translate(865, 325)">
+    <!-- Soft shadow -->
+    <ellipse cx="0" cy="148" rx="165" ry="26" fill="#000000" fill-opacity="0.45"/>
+
+    <!-- Coiled body (back coil) -->
+    <path d="M-120 90 C-135 20, -40 -20, 45 -5 C130 10, 155 75, 110 118 C65 158, -80 155, -120 90Z" fill="#b85c24" stroke="#1b1f1b" stroke-width="5"/>
+    <!-- Belly stripe -->
+    <path d="M-95 96 C-85 55, -10 38, 55 48 C100 56, 112 95, 78 118 C40 140, -65 135, -95 96Z" fill="#e6c89c"/>
+
+    <!-- Diamond scales along back coil -->
+    <g fill="#6d3210" opacity="0.75">
+      <polygon points="-75,40 -61,28 -47,40 -61,52"/>
+      <polygon points="-15,16 0,4 15,16 0,28"/>
+      <polygon points="52,22 66,10 80,22 66,34"/>
+      <polygon points="104,64 118,52 132,64 118,76"/>
+    </g>
+
+    <!-- Upper neck & cute round head -->
+    <path d="M-58 32 C-72 -35, -52 -102, -8 -116 C38 -130, 80 -95, 78 -48 C76 -4, 34 22, -6 22 C-32 22, -48 48, -58 32Z" fill="#d97736" stroke="#1b1f1b" stroke-width="5"/>
+
+    <!-- Diamond forehead mark -->
+    <polygon points="12,-104 24,-90 12,-76 0,-90" fill="#ede9df" opacity="0.85"/>
+    <polygon points="12,-97 18,-90 12,-83 6,-90" fill="#0c0e0c"/>
+
+    <!-- Cute rosy cheeks -->
+    <ellipse cx="-24" cy="-38" rx="13" ry="8" fill="#f08a65" opacity="0.55"/>
+    <ellipse cx="46" cy="-36" rx="13" ry="8" fill="#f08a65" opacity="0.55"/>
+
+    <!-- Big expressive eyes -->
+    <circle cx="-12" cy="-58" r="16" fill="#0c0e0c"/>
+    <circle cx="-6" cy="-64" r="5.5" fill="#fbf9f4"/>
+    <circle cx="-17" cy="-52" r="2.5" fill="#fbf9f4"/>
+
+    <circle cx="36" cy="-56" r="16" fill="#0c0e0c"/>
+    <circle cx="42" cy="-62" r="5.5" fill="#fbf9f4"/>
+    <circle cx="31" cy="-50" r="2.5" fill="#fbf9f4"/>
+
+    <!-- Cute smile -->
+    <path d="M0 -34 Q12 -22 24 -34" stroke="#0c0e0c" stroke-width="4" stroke-linecap="round" fill="none"/>
+
+    <!-- Tiny forked tongue -->
+    <path d="M12 -26 L12 -8 M12 -8 L5 1 M12 -8 L19 1" stroke="#e25d4a" stroke-width="3.2" stroke-linecap="round"/>
+
+    <!-- Raised tail + 3-segment interlocking diamond rattle -->
+    <path d="M112 72 C156 58, 178 12, 168 -36" stroke="#d97736" stroke-width="22" stroke-linecap="round" fill="none"/>
+    <path d="M112 72 C156 58, 178 12, 168 -36" stroke="#1b1f1b" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.25"/>
+    <g transform="translate(168, -56) rotate(-14)">
+      <polygon points="0,24 16,10 0,-4 -16,10" fill="#e6c89c" stroke="#1b1f1b" stroke-width="3.5"/>
+      <polygon points="0,4 14,-10 0,-24 -14,-10" fill="#f3dfc0" stroke="#1b1f1b" stroke-width="3.5"/>
+      <polygon points="0,-16 11,-28 0,-40 -11,-28" fill="#ede9df" stroke="#1b1f1b" stroke-width="3.5"/>
+      <!-- Little rattle motion lines -->
+      <path d="M24,-22 Q32,-14 26,-4" stroke="#d97736" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+      <path d="M-24,-22 Q-32,-14 -26,-4" stroke="#d97736" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+    </g>
+  </g>
+</svg>

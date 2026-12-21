@@ -136,6 +136,7 @@ const RICH_DESCRIPTION_DOC = {
 
 const EVENT_DATA = {
   capacity: 60,
+  coverImage: "/presets/rattle-rd-01.svg",
   description:
     "A hands-on evening at Hacker House, Alamo Square, San Francisco (+ livestream) dissecting Rattle's MIR logic, AnTT's cubical tactics, and the verified AVX-512 zlib demo — followed by a live 60-minute Proof Jam.",
   endTime: new Date("2026-12-22T04:45:00Z"),
@@ -213,7 +214,7 @@ async function seed() {
       email: "host@rattle.skin",
       emailVerified: true,
       id: HOST_ID,
-      name: "Rattleskin Community",
+      name: "opencolin",
     })
     .onConflictDoNothing();
 
@@ -222,6 +223,12 @@ async function seed() {
     .from(user)
     .where(eq(user.email, "colin@lowenberg.org"))
     .limit(1);
+  if (owner) {
+    await db
+      .update(user)
+      .set({ name: "opencolin" })
+      .where(eq(user.id, owner.id));
+  }
   const hostId = owner?.id ?? HOST_ID;
 
   await db
@@ -229,6 +236,7 @@ async function seed() {
     .values({ ...EVENT_DATA, hostId })
     .onConflictDoUpdate({
       set: {
+        coverImage: EVENT_DATA.coverImage,
         description: EVENT_DATA.description,
         endTime: EVENT_DATA.endTime,
         hostId,

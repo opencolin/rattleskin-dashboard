@@ -4,6 +4,8 @@ import { isLocalPath } from "@/lib/utils";
 // Hosts we accept image URLs from. These match the remotePatterns allowlist in
 // next.config.ts — an image URL persisted to the DB must originate from our
 // own Uploadthing storage, never an attacker-controlled origin.
+const DATA_IMAGE_RE = /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/;
+
 const ALLOWED_UPLOAD_HOSTS = ["utfs.io", "uploadthing.com", "ufs.sh"] as const;
 
 function isAllowedUploadHost(hostname: string): boolean {
@@ -22,6 +24,10 @@ export const uploadedImageUrl = z.string().refine(
   (value) => {
     // App-local asset: a root-relative path that stays on our origin.
     if (isLocalPath(value)) {
+      return true;
+    }
+    // Compact raster avatar data URLs generated client-side (no SVG/script).
+    if (DATA_IMAGE_RE.test(value) && value.length <= 250_000) {
       return true;
     }
     try {

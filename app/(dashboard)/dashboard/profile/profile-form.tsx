@@ -16,7 +16,6 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { useUploadThing } from "@/lib/uploadthing-client";
 
 interface ProfileFormProps {
   user: {
@@ -27,23 +26,41 @@ interface ProfileFormProps {
   };
 }
 
+function resizeAvatarToDataUrl(file: File): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error("Could not read image"));
+    reader.onload = () => {
+      const img = new Image();
+      img.onerror = () => reject(new Error("Invalid image file"));
+      img.onload = () => {
+        const size = 256;
+        const canvas = document.createElement("canvas");
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) {
+          reject(new Error("Canvas unavailable"));
+          return;
+        }
+        const scale = Math.max(size / img.width, size / img.height);
+        const w = img.width * scale;
+        const h = img.height * scale;
+        ctx.drawImage(img, (size - w) / 2, (size - h) / 2, w, h);
+        resolve(canvas.toDataURL("image/jpeg", 0.85));
+      };
+      img.src = String(reader.result);
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
 export function ProfileForm({ user }: ProfileFormProps) {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
+  const [isUploading, setIsUploading] = useState(false);
   const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
-
-  const { startUpload, isUploading } = useUploadThing("profileAvatar", {
-    onClientUploadComplete: (res) => {
-      if (res?.[0]) {
-        setAvatarUrl(res[0].ufsUrl);
-        toast.success("Avatar uploaded! Save to apply.");
-      }
-    },
-    onUploadError: (error) => {
-      toast.error(`Upload failed: ${error.message}`);
-    },
-  });
 
   const currentAvatar = avatarUrl ?? user.image ?? null;
   const initials = user.name
@@ -53,7 +70,33 @@ export function ProfileForm({ user }: ProfileFormProps) {
         .join("")
         .toUpperCase()
         .slice(0, 2)
-    : "?";
+    : user.email.slice(0, 2).toUpperCase();
+
+  async function handleFileSelect(file: File) {
+    if (file.size > 5 * 1024 * 1024) {
+      toast.error("Image must be under 5MB");
+      return;
+    }
+    setIsUploading(true);
+    try {
+      const dataUrl = await resizeAvatarToDataUrl(file);
+      const res = await fetch("/api/profile", {
+        body: JSON.stringify({ image: dataUrl }),
+        headers: { "Content-Type": "application/json" },
+        method: "PATCH",
+      });
+      if (!res.ok) {
+        throw new Error("Save failed");
+      }
+      setAvatarUrl(dataUrl);
+      toast.success("Avatar updated!");
+      router.refresh();
+    } catch {
+      toast.error("Could not upload avatar. Please try a PNG or JPG.");
+    } finally {
+      setIsUploading(false);
+    }
+  }
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -99,7 +142,7 @@ export function ProfileForm({ user }: ProfileFormProps) {
       <Card>
         <CardHeader>
           <CardTitle>Avatar</CardTitle>
-          <CardDescription>Upload a profile picture. Max 2MB.</CardDescription>
+          <CardDescription>Upload a profile picture. Max 5MB.</CardDescription>
         </CardHeader>
         <CardContent className="flex items-center gap-6">
           <Avatar className="h-20 w-20">
@@ -132,18 +175,16 @@ export function ProfileForm({ user }: ProfileFormProps) {
               onChange={(e) => {
                 const file = e.target.files?.[0];
                 if (file) {
-                  if (file.size > 2 * 1024 * 1024) {
-                    toast.error("Image must be under 2MB");
-                    return;
-                  }
-                  startUpload([file]);
+                  handleFileSelect(file);
                 }
                 e.target.value = "";
               }}
               ref={fileInputRef}
               type="file"
             />
-            <p className="mt-1 text-muted-foreground text-xs">Max 2MB</p>
+            <p className="mt-1 text-muted-foreground text-xs">
+              Resized to 256×256 and saved immediately
+            </p>
           </div>
         </CardContent>
       </Card>
