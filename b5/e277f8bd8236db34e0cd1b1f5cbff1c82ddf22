@@ -1,0 +1,29 @@
+app/api/rattle/[...path]/route.ts
+  s_75b3f378e71be3::t_02005a28c98a09 7
+components/rattle/lang-select.tsx
+  s_75b3f378e71be3::t_3236e974f6ae5d 1-30
+components/rattle/projects-view.tsx
+  s_75b3f378e71be3::t_3c460c11971c17 4,6,13-16,66-71,128-134,283,299,303
+components/rattle/queue-view.tsx
+  s_75b3f378e71be3::t_41c1834410ef9d 14,19-22,42-47,100-115,176,180
+components/rattle/repos-view.tsx
+  s_75b3f378e71be3::t_85ee47609d0db6 12,14,19-22,30-32,95-110,157
+hooks/use-rattle-translate.ts
+  s_75b3f378e71be3::t_8589d9e3555f3a 1-118
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b5e277f8bd8236db34e0cd1b1f5cbff1c82ddf22",
+  "prompts": {},
+  "sessions": {
+    "s_75b3f378e71be3": {
+      "agent_id": {
+        "tool": "windsurf",
+        "id": "plaid-shawl",
+        "model": "unknown"
+      },
+      "human_author": "opencolin <colin@lowenberg.org>"
+    }
+  }
+}
