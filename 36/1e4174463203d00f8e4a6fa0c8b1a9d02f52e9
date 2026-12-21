@@ -1,0 +1,21 @@
+components/rattle/projects-view.tsx
+  s_75b3f378e71be3::t_c21c7b2ec6b13d 14-24,54,56,59,68,70,74,76,92,95,142-151,163-177,215,219,221,247-263,267-271,287,289,294
+lib/rattleskin.ts
+  s_75b3f378e71be3::t_20d7d822fe8f31 36,42,44
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "361e4174463203d00f8e4a6fa0c8b1a9d02f52e9",
+  "prompts": {},
+  "sessions": {
+    "s_75b3f378e71be3": {
+      "agent_id": {
+        "tool": "windsurf",
+        "id": "plaid-shawl",
+        "model": "unknown"
+      },
+      "human_author": "opencolin <colin@lowenberg.org>"
+    }
+  }
+}
