@@ -11,10 +11,15 @@ import {
 } from "lucide-react";
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
+import { LangSelect } from "@/components/rattle/lang-select";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import {
+  useRattleLang,
+  useRattleTranslate,
+} from "@/hooks/use-rattle-translate";
 import type { RattleItem } from "@/lib/rattleskin";
 
 interface QueueViewProps {
@@ -34,6 +39,12 @@ export function QueueView({
   const [query, setQuery] = useState("");
   const [repoFilter, setRepoFilter] = useState("all");
   const [syncing, setSyncing] = useState(false);
+  const { lang, setLang } = useRattleLang();
+  const textsToTranslate = useMemo(
+    () => items.flatMap((i) => [i.title, i.summary]),
+    [items]
+  );
+  const tr = useRattleTranslate(textsToTranslate, lang);
 
   const repos = useMemo(
     () => Array.from(new Set(items.map((i) => i.repo_full_name))).sort(),
@@ -86,19 +97,22 @@ export function QueueView({
           </h1>
           <p className="mt-1 text-muted-foreground text-sm">{subtitle}</p>
         </div>
-        <Button
-          disabled={syncing}
-          onClick={handleSync}
-          size="sm"
-          variant="outline"
-        >
-          {syncing ? (
-            <Loader2 className="mr-2 size-4 animate-spin" />
-          ) : (
-            <RefreshCw className="mr-2 size-4" />
-          )}
-          Sync GitHub
-        </Button>
+        <div className="flex items-center gap-2">
+          <LangSelect lang={lang} onChange={setLang} />
+          <Button
+            disabled={syncing}
+            onClick={handleSync}
+            size="sm"
+            variant="outline"
+          >
+            {syncing ? (
+              <Loader2 className="mr-2 size-4 animate-spin" />
+            ) : (
+              <RefreshCw className="mr-2 size-4" />
+            )}
+            Sync GitHub
+          </Button>
+        </div>
       </div>
 
       <div className="flex flex-wrap items-center gap-3">
@@ -159,11 +173,11 @@ export function QueueView({
                     </span>
                   </div>
                   <p className="font-medium text-foreground text-sm leading-snug">
-                    {item.title}
+                    {tr(item.title)}
                   </p>
                   {item.summary ? (
                     <p className="line-clamp-2 text-muted-foreground text-xs leading-relaxed">
-                      {item.summary}
+                      {tr(item.summary)}
                     </p>
                   ) : null}
                 </div>

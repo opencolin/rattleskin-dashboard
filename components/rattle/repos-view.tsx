@@ -9,12 +9,17 @@ import {
   RefreshCw,
   Star,
 } from "lucide-react";
-import { type FormEvent, useState } from "react";
+import { type FormEvent, useMemo, useState } from "react";
 import { toast } from "sonner";
+import { LangSelect } from "@/components/rattle/lang-select";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import {
+  useRattleLang,
+  useRattleTranslate,
+} from "@/hooks/use-rattle-translate";
 import type { RattleOverview, RattleRepo } from "@/lib/rattleskin";
 
 export function ReposView({ initialRepos }: { initialRepos: RattleRepo[] }) {
@@ -22,6 +27,9 @@ export function ReposView({ initialRepos }: { initialRepos: RattleRepo[] }) {
   const [repoInput, setRepoInput] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [syncing, setSyncing] = useState(false);
+  const { lang, setLang } = useRattleLang();
+  const repoTexts = useMemo(() => repos.map((r) => r.description), [repos]);
+  const tr = useRattleTranslate(repoTexts, lang);
 
   async function refresh() {
     const res = await fetch("/api/rattle/overview");
@@ -84,19 +92,22 @@ export function ReposView({ initialRepos }: { initialRepos: RattleRepo[] }) {
             daily digest.
           </p>
         </div>
-        <Button
-          disabled={syncing}
-          onClick={handleSync}
-          size="sm"
-          variant="outline"
-        >
-          {syncing ? (
-            <Loader2 className="mr-2 size-4 animate-spin" />
-          ) : (
-            <RefreshCw className="mr-2 size-4" />
-          )}
-          Sync All
-        </Button>
+        <div className="flex items-center gap-2">
+          <LangSelect lang={lang} onChange={setLang} />
+          <Button
+            disabled={syncing}
+            onClick={handleSync}
+            size="sm"
+            variant="outline"
+          >
+            {syncing ? (
+              <Loader2 className="mr-2 size-4 animate-spin" />
+            ) : (
+              <RefreshCw className="mr-2 size-4" />
+            )}
+            Sync All
+          </Button>
+        </div>
       </div>
 
       <Card>
@@ -143,7 +154,7 @@ export function ReposView({ initialRepos }: { initialRepos: RattleRepo[] }) {
             </CardHeader>
             <CardContent className="space-y-3">
               <p className="text-muted-foreground text-sm leading-relaxed">
-                {repo.description || "No description provided."}
+                {tr(repo.description) || "No description provided."}
               </p>
               <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
                 <Badge variant="secondary">

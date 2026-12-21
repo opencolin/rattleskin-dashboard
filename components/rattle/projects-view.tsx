@@ -1,14 +1,19 @@
 "use client";
 
 import { ExternalLink, Loader2, Plus } from "lucide-react";
-import { type FormEvent, useState } from "react";
+import { type FormEvent, useMemo, useState } from "react";
 import { toast } from "sonner";
+import { LangSelect } from "@/components/rattle/lang-select";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import {
+  useRattleLang,
+  useRattleTranslate,
+} from "@/hooks/use-rattle-translate";
 import type { RattleOverview, RattleProject } from "@/lib/rattleskin";
 
 const LEADING_AT = /^@/;
@@ -58,6 +63,12 @@ export function ProjectsView({
   const [proofBoundary, setProofBoundary] = useState<string>(BOUNDARIES[0]);
   const [proofNotes, setProofNotes] = useState("");
   const [authorHandle, setAuthorHandle] = useState("");
+  const { lang, setLang } = useRattleLang();
+  const projTexts = useMemo(
+    () => projects.flatMap((p) => [p.tagline, p.description, p.proof_notes]),
+    [projects]
+  );
+  const tr = useRattleTranslate(projTexts, lang);
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
@@ -114,10 +125,13 @@ export function ProjectsView({
             explicit proof boundaries.
           </p>
         </div>
-        <Button onClick={() => setShowForm((v) => !v)} size="sm">
-          <Plus className="mr-1.5 size-4" />
-          {showForm ? "Cancel" : "Add Project"}
-        </Button>
+        <div className="flex items-center gap-2">
+          <LangSelect lang={lang} onChange={setLang} />
+          <Button onClick={() => setShowForm((v) => !v)} size="sm">
+            <Plus className="mr-1.5 size-4" />
+            {showForm ? "Cancel" : "Add Project"}
+          </Button>
+        </div>
       </div>
 
       {showForm ? (
@@ -266,7 +280,7 @@ export function ProjectsView({
                 </CardTitle>
                 {proj.tagline ? (
                   <p className="mt-0.5 text-foreground/80 text-xs">
-                    {proj.tagline}
+                    {tr(proj.tagline)}
                   </p>
                 ) : null}
               </div>
@@ -282,11 +296,11 @@ export function ProjectsView({
             </CardHeader>
             <CardContent className="space-y-2">
               <p className="text-muted-foreground text-sm leading-relaxed">
-                {proj.description}
+                {tr(proj.description)}
               </p>
               {proj.proof_notes ? (
                 <p className="font-mono text-muted-foreground text-xs">
-                  TCB: {proj.proof_notes}
+                  TCB: {tr(proj.proof_notes)}
                 </p>
               ) : null}
               {proj.author_handle ? (

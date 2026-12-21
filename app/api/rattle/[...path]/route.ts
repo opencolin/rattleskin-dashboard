@@ -4,7 +4,7 @@ import { auth } from "@/lib/auth";
 import { RATTLESKIN_URL } from "@/lib/rattleskin";
 
 const ALLOWED_GET = new Set(["overview", "items", "digest/history"]);
-const ALLOWED_POST = new Set(["repos", "projects", "sync"]);
+const ALLOWED_POST = new Set(["repos", "projects", "sync", "translate"]);
 
 async function proxy(
   request: NextRequest,
