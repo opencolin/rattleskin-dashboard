@@ -295,7 +295,7 @@ export default async function PublicEventBySlugPage({
           ) : (
             <Lock className="mr-1 h-3 w-3" />
           )}
-          {event.visibility === "public" ? "Public" : "Private"}
+          {event.visibility === "public" ? "Approval Required" : "Private"}
         </Badge>
         <Badge variant="outline">{event.type.replace("_", " ")}</Badge>
         {event.category ? (
