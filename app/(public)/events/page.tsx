@@ -16,7 +16,7 @@ import { events, eventTypeEnum } from "@/lib/db/schema";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 
 const EVENTS_DESCRIPTION =
-  "Browse upcoming public events on OpenLuma — meetups, workshops, and virtual sessions you can RSVP to in one click.";
+  "Browse upcoming Rattle R&D meetings, Proof Jams, and workshops on rattle.skin.";
 
 // Canonical points at the bare path so `?search=` and `?type=` variants
 // consolidate into one indexed URL instead of competing with each other.
@@ -24,7 +24,7 @@ const EVENTS_DESCRIPTION =
 export const metadata: Metadata = buildPageMetadata({
   description: EVENTS_DESCRIPTION,
   path: "/events",
-  title: "Discover events",
+  title: "Discover meetings",
 });
 
 function dayLabel(date: Date, timezone: string) {
@@ -105,7 +105,7 @@ export default async function PublicEventsPage({
   return (
     <div className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
       <div className="mb-8">
-        <h1 className="font-bold text-3xl tracking-tight">Discover Events</h1>
+        <h1 className="font-bold text-3xl tracking-tight">Discover Meetings</h1>
         <p className="text-muted-foreground">
           Browse upcoming public events in the community.
         </p>
@@ -121,10 +121,10 @@ export default async function PublicEventsPage({
             <EmptyMedia variant="icon">
               <CalendarX />
             </EmptyMedia>
-            <EmptyTitle>No events found</EmptyTitle>
+            <EmptyTitle>No meetings found</EmptyTitle>
             <EmptyDescription>
               {params.search
-                ? `No upcoming events found for "${params.search}".`
+                ? `No upcoming meetings found for "${params.search}".`
                 : "No public events yet. Be the first to create one!"}
             </EmptyDescription>
           </EmptyHeader>

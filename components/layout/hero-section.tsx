@@ -58,7 +58,7 @@ export function HeroSection() {
       <div className="mx-auto w-full max-w-[1160px] px-5">
         <div className="flex flex-col items-start">
           <p className="mb-5 font-mono text-primary text-xs uppercase tracking-[0.14em]">
-            ◈◈◈ Rattleskin Meetups &amp; Proof Jams · rattle.skin
+            ◈◈◈ Rattleskin Meetings &amp; Proof Jams · rattle.skin
           </p>
 
           <h1 className="max-w-3xl font-normal font-serif text-5xl text-foreground leading-[1.03] tracking-tight sm:text-6xl lg:text-7xl">
@@ -81,7 +81,7 @@ export function HeroSection() {
               </Link>
             </Button>
             <Button asChild size="lg" variant="outline">
-              <Link href="/events">All Meetups</Link>
+              <Link href="/events">All Meetings</Link>
             </Button>
             <Button asChild size="lg" variant="ghost">
               <a href={MAIN_SITE}>← Back to rattle.skin</a>

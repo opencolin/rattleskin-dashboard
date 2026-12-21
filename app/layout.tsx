@@ -47,9 +47,9 @@ const instrumentSerif = Instrument_Serif({
 });
 
 const SITE_NAME = "Rattleskin";
-const SITE_TITLE = "Rattleskin Events · rattle.skin";
+const SITE_TITLE = "Rattleskin Meetings · rattle.skin";
 const SITE_DESCRIPTION =
-  "Meetups, Proof Jams, and community events for Anthropic's Rattle language. A single byte is deadly. Prove yours with Rattle.";
+  "Meetings, Proof Jams, and R&D sessions for Anthropic's Rattle language. A single byte is deadly. Prove yours with Rattle.";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },

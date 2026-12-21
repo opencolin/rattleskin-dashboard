@@ -10,7 +10,7 @@ const MAIN_SITE =
   process.env.NEXT_PUBLIC_RATTLESKIN_URL ?? "https://rattle.skin";
 
 export const navLinks = [
-  { external: false, href: "/events", label: "Meetups" },
+  { external: false, href: "/events", label: "Meetings" },
   { external: true, href: `${MAIN_SITE}/#queue`, label: "Review Queue" },
   { external: true, href: `${MAIN_SITE}/#repos`, label: "Watched Repos" },
   { external: true, href: `${MAIN_SITE}/#projects`, label: "Projects" },

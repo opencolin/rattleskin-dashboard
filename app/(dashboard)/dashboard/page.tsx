@@ -86,13 +86,13 @@ export default async function DashboardPage() {
 
   const stats = [
     {
-      description: "Events you host or co-host",
+      description: "Meetings you host or co-host",
       icon: Calendar,
-      title: "Total Events",
+      title: "Total Meetings",
       value: (allEvents.length + cohostingEvents.length).toString(),
     },
     {
-      description: "Events happening soon",
+      description: "Meetings happening soon",
       icon: Clock,
       title: "Upcoming",
       value: (upcomingEvents.length + upcomingCohosted.length).toString(),
@@ -136,12 +136,12 @@ export default async function DashboardPage() {
       <div className="grid gap-4 md:grid-cols-2">
         <Card>
           <CardHeader>
-            <CardTitle>Upcoming Events</CardTitle>
+            <CardTitle>Upcoming Meetings</CardTitle>
           </CardHeader>
           <CardContent>
             {allUpcoming.length === 0 ? (
               <p className="text-muted-foreground text-sm">
-                No upcoming events.{" "}
+                No upcoming meetings.{" "}
                 <Link
                   className="text-primary hover:underline"
                   href="/dashboard/events/new"

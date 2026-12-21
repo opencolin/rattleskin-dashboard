@@ -46,7 +46,7 @@ export function EventFilters() {
           className="pl-10"
           defaultValue={searchParams.get("search") ?? ""}
           onChange={(e) => updateParamDebounced("search", e.target.value)}
-          placeholder="Search events..."
+          placeholder="Search meetings..."
         />
       </div>
       <Select

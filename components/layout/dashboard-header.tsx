@@ -20,7 +20,7 @@ const breadcrumbMap: Record<string, string> = {
   dashboard: "Dashboard",
   edit: "Edit",
   events: "Events",
-  new: "Create Event",
+  new: "Create Meeting",
   profile: "Profile",
   settings: "Settings",
   ticket: "My Ticket",

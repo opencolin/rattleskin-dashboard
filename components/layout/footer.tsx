@@ -10,7 +10,7 @@ const sections = [
   {
     links: [
       { external: true, href: MAIN_SITE, label: "rattle.skin Home" },
-      { external: false, href: "/events", label: "Meetups & Proof Jams" },
+      { external: false, href: "/events", label: "Meetings & Proof Jams" },
       { external: true, href: `${MAIN_SITE}/#queue`, label: "Review Queue" },
       { external: true, href: `${MAIN_SITE}/#projects`, label: "Projects" },
     ],
@@ -113,7 +113,7 @@ export function Footer() {
             rattle.skin · Independent community hub (Apache-2.0)
           </p>
           <p className="font-mono text-muted-foreground text-xs">
-            Events powered by OpenLuma
+            Meetings powered by OpenLuma
           </p>
         </div>
       </div>

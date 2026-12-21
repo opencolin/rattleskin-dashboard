@@ -93,7 +93,7 @@ export default async function EventsPage() {
         <Button asChild>
           <Link href="/dashboard/events/new">
             <Plus className="mr-2 h-4 w-4" />
-            Create Event
+            Create Meeting
           </Link>
         </Button>
       </div>
@@ -132,12 +132,12 @@ export default async function EventsPage() {
               <Button asChild className="mt-4">
                 <Link href="/dashboard/events/new">
                   <Plus className="mr-2 h-4 w-4" />
-                  Create Event
+                  Create Meeting
                 </Link>
               </Button>
             }
             emptyDescription="Create your first event to get started."
-            emptyTitle="No upcoming events"
+            emptyTitle="No upcoming meetings"
             events={upcomingEvents}
             href={(e) => `/dashboard/events/${e.id}`}
           />
@@ -146,7 +146,7 @@ export default async function EventsPage() {
         <TabsContent className="mt-6" value="past">
           <EventTimeline
             emptyDescription="Events you've hosted will appear here."
-            emptyTitle="No past events"
+            emptyTitle="No past meetings"
             events={pastEvents}
             href={(e) => `/dashboard/events/${e.id}`}
           />

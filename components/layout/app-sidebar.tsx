@@ -33,8 +33,8 @@ const overviewItems = [
 ];
 
 const eventItems = [
-  { icon: Calendar, title: "My Events", url: "/dashboard/events" },
-  { icon: Plus, title: "Create Event", url: "/dashboard/events/new" },
+  { icon: Calendar, title: "My Meetings", url: "/dashboard/events" },
+  { icon: Plus, title: "Create Meeting", url: "/dashboard/events/new" },
   { icon: Search, title: "Discover", url: "/events" },
 ];
 
@@ -94,7 +94,7 @@ export function AppSidebar() {
         </SidebarGroup>
 
         <SidebarGroup>
-          <SidebarGroupLabel>Events</SidebarGroupLabel>
+          <SidebarGroupLabel>Meetings</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu className="gap-1">
               {eventItems.map((item) => (
