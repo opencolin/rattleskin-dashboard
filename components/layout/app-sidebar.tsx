@@ -9,7 +9,6 @@ import {
   Layers,
   LayoutDashboard,
   Newspaper,
-  Plus,
   Settings,
   User,
 } from "lucide-react";
@@ -47,12 +46,6 @@ const navItems = [
     icon: Calendar,
     title: "Meetings",
     url: "/dashboard/events",
-  },
-  {
-    external: false,
-    icon: Plus,
-    title: "Create Meeting",
-    url: "/dashboard/events/new",
   },
   {
     external: true,
