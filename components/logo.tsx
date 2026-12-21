@@ -5,25 +5,17 @@ export function LogoIcon({ className, ...props }: React.ComponentProps<"svg">) {
   return (
     <svg
       aria-hidden="true"
-      className={cn("size-6", className)}
+      className={cn("rattle-mark size-5 text-primary", className)}
       fill="none"
-      viewBox="0 0 28 28"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      viewBox="0 0 24 24"
       xmlns="http://www.w3.org/2000/svg"
       {...props}
     >
-      <path
-        d="M14 2L25 14L14 26L3 14L14 2Z"
-        stroke="currentColor"
-        strokeWidth="1.5"
-      />
-      <path
-        d="M14 7L20 14L14 21L8 14L14 7Z"
-        fill="var(--primary)"
-        fillOpacity="0.22"
-        stroke="var(--primary)"
-        strokeWidth="1.2"
-      />
-      <circle cx="14" cy="14" fill="var(--primary)" r="2" />
+      <path d="M12 2L19 7L12 12L5 7L12 2Z" />
+      <path d="M12 8L19 13L12 18L5 13L12 8Z" />
+      <path d="M12 14L17 18L12 22L7 18L12 14Z" />
     </svg>
   );
 }
@@ -32,14 +24,14 @@ export function Logo({ className, ...props }: React.ComponentProps<"span">) {
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-2.5 font-medium font-mono text-foreground text-sm tracking-tight",
+        "rattle-brand inline-flex items-center gap-2 font-medium font-mono text-foreground text-sm tracking-tight",
         className
       )}
       {...props}
     >
       <LogoIcon className="size-5 shrink-0" />
       <span>
-        rattleskin <span className="text-muted-foreground">/ events</span>
+        rattleskin<span className="text-muted-foreground"> / rattle.skin</span>
       </span>
     </span>
   );

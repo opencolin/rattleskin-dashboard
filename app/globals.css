@@ -320,3 +320,71 @@
 .tiptap-prose strong {
   @apply font-semibold text-foreground;
 }
+
+/* Rattleskin craft motifs (shared with rattle.skin) */
+@keyframes rattleTremor {
+  0% { transform: rotate(0deg); }
+  20% { transform: rotate(-4deg); }
+  45% { transform: rotate(3.2deg); }
+  70% { transform: rotate(-2deg); }
+  88% { transform: rotate(1deg); }
+  100% { transform: rotate(0deg); }
+}
+
+.rattle-brand:hover .rattle-mark {
+  animation: rattleTremor 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.scale-corner {
+  position: relative;
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+}
+
+.scale-corner::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 14px;
+  height: 14px;
+  background: linear-gradient(225deg, var(--primary) 0%, var(--primary) 46%, transparent 48%);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.rattle-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.28em;
+  color: var(--primary);
+  opacity: 0.65;
+}
+
+.rattle-divider::before,
+.rattle-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.rattle-mesh {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M24 0L48 24L24 48L0 24Z' fill='none' stroke='%23d97736' stroke-opacity='0.11' stroke-width='0.75'/%3E%3C/svg%3E");
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, black 25%, transparent 82%);
+}
+
+.rattle-shimmer {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M24 0L48 24L24 48L0 24Z' fill='none' stroke='%23d97736' stroke-opacity='0.55' stroke-width='1'/%3E%3C/svg%3E");
+  mask-image: radial-gradient(240px circle at var(--mx, 50%) var(--my, 35%), black 0%, transparent 72%);
+  transition: opacity 220ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rattle-brand:hover .rattle-mark {
+    animation: none;
+  }
+}

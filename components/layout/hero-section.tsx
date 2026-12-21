@@ -2,29 +2,63 @@
 
 import { ArrowRight, CalendarDays } from "lucide-react";
 import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 
 const MAIN_SITE =
   process.env.NEXT_PUBLIC_RATTLESKIN_URL ?? "https://rattle.skin";
 
 export function HeroSection() {
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const [pos, setPos] = useState({ active: false, x: 50, y: 35 });
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) {
+      return;
+    }
+    const onMove = (e: MouseEvent) => {
+      const rect = el.getBoundingClientRect();
+      setPos({
+        active: true,
+        x: Math.round(((e.clientX - rect.left) / rect.width) * 100),
+        y: Math.round(((e.clientY - rect.top) / rect.height) * 100),
+      });
+    };
+    const onLeave = () => setPos((p) => ({ ...p, active: false }));
+    el.addEventListener("mousemove", onMove);
+    el.addEventListener("mouseleave", onLeave);
+    return () => {
+      el.removeEventListener("mousemove", onMove);
+      el.removeEventListener("mouseleave", onLeave);
+    };
+  }, []);
+
   return (
-    <section className="relative w-full overflow-hidden border-border border-b py-20 md:py-28">
+    <section
+      className="relative w-full overflow-hidden border-border border-b py-20 md:py-28"
+      ref={sectionRef}
+      style={
+        {
+          "--mx": `${pos.x}%`,
+          "--my": `${pos.y}%`,
+        } as React.CSSProperties
+      }
+    >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 opacity-35"
-        style={{
-          backgroundImage:
-            "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M24 0L48 24L24 48L0 24Z' fill='none' stroke='%23d97736' stroke-opacity='0.14' stroke-width='0.75'/%3E%3C/svg%3E\")",
-          maskImage:
-            "radial-gradient(ellipse 80% 70% at 50% 35%, black 20%, transparent 80%)",
-        }}
+        className="rattle-mesh pointer-events-none absolute inset-0 -z-10"
+      />
+      <div
+        aria-hidden="true"
+        className="rattle-shimmer pointer-events-none absolute inset-0 -z-10"
+        style={{ opacity: pos.active ? 1 : 0 }}
       />
 
-      <div className="mx-auto w-full max-w-5xl px-4 sm:px-6">
+      <div className="mx-auto w-full max-w-[1160px] px-5">
         <div className="flex flex-col items-start">
           <p className="mb-5 font-mono text-primary text-xs uppercase tracking-[0.14em]">
-            ◈ Rattleskin Meetups &amp; Proof Jams · rattle.skin
+            ◈◈◈ Rattleskin Meetups &amp; Proof Jams · rattle.skin
           </p>
 
           <h1 className="max-w-3xl font-normal font-serif text-5xl text-foreground leading-[1.03] tracking-tight sm:text-6xl lg:text-7xl">
@@ -40,14 +74,14 @@ export function HeroSection() {
 
           <div className="mt-9 flex flex-wrap items-center gap-3">
             <Button asChild size="lg">
-              <Link href="/events">
+              <Link href="/e/rattle-rd-01">
                 <CalendarDays className="mr-2 size-4" />
-                Browse Meetups
+                RSVP: Tomorrow Night (Alamo Square)
                 <ArrowRight className="ml-2 size-4" />
               </Link>
             </Button>
             <Button asChild size="lg" variant="outline">
-              <Link href="/sign-in">Sign In / Host a Meetup</Link>
+              <Link href="/events">All Meetups</Link>
             </Button>
             <Button asChild size="lg" variant="ghost">
               <a href={MAIN_SITE}>← Back to rattle.skin</a>

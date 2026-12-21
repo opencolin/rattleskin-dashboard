@@ -4,87 +4,100 @@ import Link from "next/link";
 import { MobileNav } from "@/components/layout/mobile-nav";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { Logo } from "@/components/logo";
-import { Button } from "@/components/ui/button";
-import { useScroll } from "@/hooks/use-scroll";
 import { authClient } from "@/lib/auth-client";
-import { cn } from "@/lib/utils";
 
 const MAIN_SITE =
   process.env.NEXT_PUBLIC_RATTLESKIN_URL ?? "https://rattle.skin";
 
 export const navLinks = [
-  {
-    external: false,
-    href: "/events",
-    label: "Meetups",
-  },
-  {
-    external: true,
-    href: `${MAIN_SITE}/#queue`,
-    label: "Review Queue",
-  },
-  {
-    external: true,
-    href: `${MAIN_SITE}/#projects`,
-    label: "Projects",
-  },
-  {
-    external: true,
-    href: `${MAIN_SITE}/#digest`,
-    label: "Digest",
-  },
+  { external: false, href: "/events", label: "Meetups" },
+  { external: true, href: `${MAIN_SITE}/#queue`, label: "Review Queue" },
+  { external: true, href: `${MAIN_SITE}/#repos`, label: "Watched Repos" },
+  { external: true, href: `${MAIN_SITE}/#projects`, label: "Projects" },
+  { external: true, href: `${MAIN_SITE}/#digest`, label: "Daily Digest" },
 ];
 
 export function Header() {
-  const scrolled = useScroll(10);
   const { data: session } = authClient.useSession();
   const isAuthenticated = !!session?.user;
 
   return (
-    <header
-      className={cn(
-        "sticky top-0 z-50 w-full border-border/80 border-b bg-background/85 backdrop-blur-md transition-colors",
-        {
-          "bg-background/95": scrolled,
-        }
-      )}
-    >
-      <nav className="mx-auto flex h-14 w-full max-w-6xl items-center justify-between px-4 sm:px-6">
-        <div className="flex items-center gap-3">
-          <a
-            className="rounded-md py-1 transition-opacity hover:opacity-85"
-            href={MAIN_SITE}
-          >
-            <Logo />
-          </a>
-        </div>
-        <div className="hidden items-center gap-1.5 md:flex">
-          <div className="flex items-center gap-1">
+    <header className="sticky top-0 z-50 w-full border-border border-b bg-background/85 backdrop-blur-md">
+      <div className="mx-auto flex h-14 w-full max-w-[1160px] items-center justify-between gap-4 px-5">
+        <a
+          className="shrink-0 transition-opacity hover:opacity-85"
+          href={MAIN_SITE}
+        >
+          <Logo />
+        </a>
+
+        <div className="hidden items-center gap-3 md:flex">
+          <nav aria-label="Primary" className="flex items-center gap-4">
             {navLinks.map((link) =>
               link.external ? (
-                <Button asChild key={link.label} size="sm" variant="ghost">
-                  <a href={link.href}>{link.label}</a>
-                </Button>
+                <a
+                  className="text-[13px] text-muted-foreground transition-colors hover:text-foreground"
+                  href={link.href}
+                  key={link.label}
+                >
+                  {link.label}
+                </a>
               ) : (
-                <Button asChild key={link.label} size="sm" variant="ghost">
-                  <Link href={link.href}>{link.label}</Link>
-                </Button>
+                <Link
+                  className="font-medium text-[13px] text-foreground transition-colors hover:text-primary"
+                  href={link.href}
+                  key={link.label}
+                >
+                  {link.label}
+                </Link>
               )
             )}
-          </div>
-          {isAuthenticated ? (
-            <Button asChild size="sm">
-              <Link href="/dashboard">Dashboard</Link>
-            </Button>
-          ) : (
-            <Button asChild size="sm" variant="outline">
-              <Link href="/sign-in">Sign In</Link>
-            </Button>
-          )}
+            <a
+              className="rounded border border-border px-2 py-0.5 font-mono text-[11px] text-muted-foreground transition-colors hover:border-primary/50 hover:text-foreground"
+              href={`${MAIN_SITE}/feed.xml`}
+            >
+              RSS
+            </a>
+            <a
+              className="rounded border border-primary/40 bg-primary/10 px-2 py-0.5 font-mono text-[11px] text-primary transition-colors hover:bg-primary/20"
+              href={`${MAIN_SITE}/mcp`}
+            >
+              MCP
+            </a>
+          </nav>
+
           <ThemeToggle />
+
+          {isAuthenticated ? (
+            <Link
+              className="rounded border border-primary/60 bg-primary px-3 py-1 font-mono text-primary-foreground text-xs transition-opacity hover:opacity-90"
+              href="/dashboard"
+            >
+              Dashboard
+            </Link>
+          ) : (
+            <Link
+              className="rounded border border-border bg-card px-3 py-1 font-mono text-foreground text-xs transition-colors hover:border-primary/60"
+              href="/sign-in"
+            >
+              Sign In
+            </Link>
+          )}
         </div>
+
         <MobileNav />
-      </nav>
+      </div>
+
+      <div
+        aria-hidden="true"
+        className="grid h-[2px] w-full grid-cols-5 gap-1 bg-transparent px-0"
+      >
+        <span className="h-full bg-primary" />
+        <span className="h-full bg-border" />
+        <span className="h-full bg-border" />
+        <span className="h-full bg-border" />
+        <span className="h-full bg-border" />
+      </div>
     </header>
   );
 }

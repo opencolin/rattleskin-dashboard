@@ -21,9 +21,14 @@ export default function HomePage() {
     <div>
       <HeroSection />
 
-      <section className="py-16">
+      <div className="mx-auto max-w-5xl px-4 pt-8 sm:px-6">
+        <div aria-hidden="true" className="rattle-divider">
+          ◇─◈─◇
+        </div>
+      </div>
+      <section className="py-14">
         <div className="mx-auto grid w-full max-w-5xl grid-cols-1 gap-6 px-4 sm:px-6 md:grid-cols-3">
-          <div className="rounded-lg border border-border bg-card p-6">
+          <div className="scale-corner rounded-lg border border-border bg-card p-6">
             <p className="font-mono text-primary text-xs uppercase tracking-wider">
               ◈◈◈ Proof Jams
             </p>
@@ -37,7 +42,7 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div className="rounded-lg border border-border bg-card p-6">
+          <div className="scale-corner rounded-lg border border-border bg-card p-6">
             <p className="font-mono text-primary text-xs uppercase tracking-wider">
               ◈◈ Shared Identity
             </p>
@@ -53,7 +58,7 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div className="rounded-lg border border-border bg-card p-6">
+          <div className="scale-corner rounded-lg border border-border bg-card p-6">
             <p className="font-mono text-primary text-xs uppercase tracking-wider">
               ◈ Host Local
             </p>

@@ -1,22 +1,25 @@
 "use client";
 
-import { Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
 import { Button } from "@/components/ui/button";
 
 export function ThemeToggle() {
-  const { theme, setTheme } = useTheme();
+  const { resolvedTheme, setTheme } = useTheme();
+  const isDark = resolvedTheme !== "light";
 
   return (
     <Button
-      className="h-9 w-9"
-      onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-      size="icon"
+      aria-label="Shed theme (Obsidian Scale / Shed Parchment)"
+      className="font-mono text-xs"
+      onClick={() => setTheme(isDark ? "light" : "dark")}
+      size="sm"
+      title="Shed theme: Obsidian Scale / Shed Parchment"
       variant="ghost"
     >
-      <Sun className="h-4 w-4 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
-      <Moon className="absolute h-4 w-4 rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
-      <span className="sr-only">Toggle theme</span>
+      <span aria-hidden="true" className="mr-1 text-primary">
+        ◈
+      </span>
+      Shed
     </Button>
   );
 }
