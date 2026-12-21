@@ -1,0 +1,41 @@
+app/(dashboard)/dashboard/digest/page.tsx
+  s_75b3f378e71be3::t_3c44061c0ca54b 111-112
+  s_75b3f378e71be3::t_9c6912444c4e57 1
+  s_75b3f378e71be3::t_1dcd6b7b3c3fea 3,5,10,33,66-74,77
+  s_75b3f378e71be3::t_2e897c8d9e18bd 78
+components/rattle/digest-subscription.tsx
+  s_75b3f378e71be3::t_92708a74c4516a 50-58,60,72
+  s_75b3f378e71be3::t_d0f5e7ff866e0c 1-7,9-32,37-44,47-49,59,61-71,73-87,93,95-109
+  s_75b3f378e71be3::t_bc31b48650d400 88-92
+  s_75b3f378e71be3::t_bd5b7b72d233eb 33-36,45-46
+  s_75b3f378e71be3::t_ad73dd98ccc41e 8,94
+actions/digest.ts
+  s_75b3f378e71be3::t_a053e909246273 68-69
+  s_75b3f378e71be3::t_c5e1b2bfc0bf63 1-67,70-83
+app/(dashboard)/dashboard/page.tsx
+  s_75b3f378e71be3::t_1e8737d9c51fef 17,23,39,270
+  s_75b3f378e71be3::t_52d2b14934d614 40-42
+  s_75b3f378e71be3::t_a0084fab6c791f 271
+app/api/chat/route.ts
+  s_75b3f378e71be3::t_bef7ece21074a6 8,112-120
+lib/ai/agents/orchestrator.ts
+  s_75b3f378e71be3::t_b6b4ba39a76705 21
+lib/ai/model.ts
+  s_75b3f378e71be3::t_92a5f4e293488b 3,9-25,32-39
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d9a38b4b2e08bbb3a7658929d85fbd20be3cd261",
+  "prompts": {},
+  "sessions": {
+    "s_75b3f378e71be3": {
+      "agent_id": {
+        "tool": "windsurf",
+        "id": "plaid-shawl",
+        "model": "unknown"
+      },
+      "human_author": "opencolin <colin@lowenberg.org>"
+    }
+  }
+}
