@@ -70,7 +70,7 @@ const RICH_DESCRIPTION_DOC = {
         ["17:45", "Luke Curley: Rind, klaw & rust2"],
         [
           "18:00",
-          "Ari Lerner: Verification at the byte level and inside the kernel",
+          "Ari Lerner (tinymachines / mvm): Live microVM demo + Q&A — boot from a signed kernel bundle, verify the audit log, flip one byte, and inspect the signed refusal receipt",
         ],
         [
           "18:15",
