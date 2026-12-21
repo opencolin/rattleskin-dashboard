@@ -33,13 +33,15 @@ export interface RattleRepo {
 
 export interface RattleProject {
   author_handle: string | null;
+  category: string;
   created_at: string;
   description: string;
   id: number;
   name: string;
   proof_boundary: string;
+  proof_notes: string | null;
   repo_url: string;
-  trust_notes: string | null;
+  tagline: string;
 }
 
 export interface RattleOverview {

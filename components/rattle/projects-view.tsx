@@ -11,6 +11,17 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import type { RattleOverview, RattleProject } from "@/lib/rattleskin";
 
+const LEADING_AT = /^@/;
+
+const CATEGORIES = [
+  "Verified Systems",
+  "Parsers & Codecs",
+  "Agent Tooling",
+  "Toolchain",
+  "Proof Libraries",
+  "Compilers & VMs",
+] as const;
+
 const BOUNDARIES = [
   "Verified to x86",
   "AnTT Kernel Checked",
@@ -40,10 +51,12 @@ export function ProjectsView({
   const [showForm, setShowForm] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [name, setName] = useState("");
+  const [tagline, setTagline] = useState("");
   const [repoUrl, setRepoUrl] = useState("");
+  const [category, setCategory] = useState<string>(CATEGORIES[0]);
   const [description, setDescription] = useState("");
   const [proofBoundary, setProofBoundary] = useState<string>(BOUNDARIES[0]);
-  const [trustNotes, setTrustNotes] = useState("");
+  const [proofNotes, setProofNotes] = useState("");
   const [authorHandle, setAuthorHandle] = useState("");
 
   async function handleSubmit(e: FormEvent) {
@@ -52,12 +65,15 @@ export function ProjectsView({
     try {
       const res = await fetch("/api/rattle/projects", {
         body: JSON.stringify({
+          also_watch: "true",
           author_handle: authorHandle.trim() || undefined,
+          category,
           description: description.trim(),
           name: name.trim(),
           proof_boundary: proofBoundary,
+          proof_notes: proofNotes.trim() || undefined,
           repo_url: repoUrl.trim(),
-          trust_notes: trustNotes.trim() || undefined,
+          tagline: tagline.trim(),
         }),
         headers: { "Content-Type": "application/json" },
         method: "POST",
@@ -73,9 +89,10 @@ export function ProjectsView({
         setProjects(ov.projects);
       }
       setName("");
+      setTagline("");
       setRepoUrl("");
       setDescription("");
-      setTrustNotes("");
+      setProofNotes("");
       setShowForm(false);
       toast.success("Project added to Rattleskin!");
     } catch {
@@ -123,6 +140,16 @@ export function ProjectsView({
                 />
               </div>
               <div className="space-y-2">
+                <Label htmlFor="proj-tagline">One-Line Tagline</Label>
+                <Input
+                  id="proj-tagline"
+                  onChange={(e) => setTagline(e.target.value)}
+                  placeholder="e.g. Verified LZ4 decompressor compiled to x86-64"
+                  required
+                  value={tagline}
+                />
+              </div>
+              <div className="space-y-2">
                 <Label htmlFor="proj-url">Repository URL</Label>
                 <Input
                   id="proj-url"
@@ -132,6 +159,21 @@ export function ProjectsView({
                   type="url"
                   value={repoUrl}
                 />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="proj-category">Category</Label>
+                <select
+                  className="h-9 w-full rounded-md border border-input bg-background px-3 font-mono text-sm"
+                  id="proj-category"
+                  onChange={(e) => setCategory(e.target.value)}
+                  value={category}
+                >
+                  {CATEGORIES.map((c) => (
+                    <option key={c} value={c}>
+                      {c}
+                    </option>
+                  ))}
+                </select>
               </div>
               <div className="space-y-2">
                 <Label htmlFor="proj-boundary">Proof Boundary</Label>
@@ -170,13 +212,13 @@ export function ProjectsView({
               </div>
               <div className="space-y-2 md:col-span-2">
                 <Label htmlFor="proj-trust">
-                  Trust Boundary Notes (optional)
+                  Proof / Trust Boundary Notes (optional)
                 </Label>
                 <Input
                   id="proj-trust"
-                  onChange={(e) => setTrustNotes(e.target.value)}
+                  onChange={(e) => setProofNotes(e.target.value)}
                   placeholder="Any FFI axioms, admitted lemmas, or unchecked assumptions"
-                  value={trustNotes}
+                  value={proofNotes}
                 />
               </div>
               <div className="md:col-span-2">
@@ -202,19 +244,31 @@ export function ProjectsView({
           >
             <CardHeader className="flex flex-row items-start justify-between gap-3 pb-2">
               <div>
-                <Badge
-                  className="mb-2 font-mono text-[11px]"
-                  variant={
-                    proj.proof_boundary === "Verified to x86"
-                      ? "default"
-                      : "secondary"
-                  }
-                >
-                  {proofPrefix(proj.proof_boundary)} {proj.proof_boundary}
-                </Badge>
+                <div className="mb-2 flex flex-wrap items-center gap-1.5">
+                  <Badge
+                    className="font-mono text-[11px]"
+                    variant={
+                      proj.proof_boundary === "Verified to x86"
+                        ? "default"
+                        : "secondary"
+                    }
+                  >
+                    {proofPrefix(proj.proof_boundary)} {proj.proof_boundary}
+                  </Badge>
+                  {proj.category ? (
+                    <Badge className="font-mono text-[11px]" variant="outline">
+                      {proj.category}
+                    </Badge>
+                  ) : null}
+                </div>
                 <CardTitle className="font-normal font-serif text-2xl">
                   {proj.name}
                 </CardTitle>
+                {proj.tagline ? (
+                  <p className="mt-0.5 text-foreground/80 text-xs">
+                    {proj.tagline}
+                  </p>
+                ) : null}
               </div>
               <a
                 className="inline-flex shrink-0 items-center gap-1 rounded border border-border px-2 py-1 font-mono text-xs hover:border-primary/60"
@@ -230,14 +284,14 @@ export function ProjectsView({
               <p className="text-muted-foreground text-sm leading-relaxed">
                 {proj.description}
               </p>
-              {proj.trust_notes ? (
+              {proj.proof_notes ? (
                 <p className="font-mono text-muted-foreground text-xs">
-                  TCB: {proj.trust_notes}
+                  TCB: {proj.proof_notes}
                 </p>
               ) : null}
               {proj.author_handle ? (
                 <p className="font-mono text-primary text-xs">
-                  {proj.author_handle}
+                  @{proj.author_handle.replace(LEADING_AT, "")}
                 </p>
               ) : null}
             </CardContent>
