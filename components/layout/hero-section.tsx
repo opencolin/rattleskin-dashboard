@@ -47,6 +47,10 @@ export function HeroSection() {
     >
       <div
         aria-hidden="true"
+        className="rattle-hero-engraving pointer-events-none absolute inset-0 -z-20"
+      />
+      <div
+        aria-hidden="true"
         className="rattle-mesh pointer-events-none absolute inset-0 -z-10"
       />
       <div

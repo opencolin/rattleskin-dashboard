@@ -388,3 +388,27 @@
     animation: none;
   }
 }
+
+/* 1782 American Rattle Snake engraving hero backdrop (inverted in dark mode) */
+.rattle-hero-engraving {
+  background: url("/presets/rattle-rd-01.jpg") center 46% / cover no-repeat;
+  filter: contrast(1.06) sepia(0.18);
+  mix-blend-mode: multiply;
+  opacity: 0.13;
+  mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.9) 55%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.9) 55%,
+    rgba(0, 0, 0, 0) 100%
+  );
+}
+
+.dark .rattle-hero-engraving {
+  filter: invert(1) contrast(1.14);
+  mix-blend-mode: screen;
+  opacity: 0.16;
+}
