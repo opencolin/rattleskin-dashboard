@@ -20,6 +20,15 @@ export const getSession = cache((hdrs: Headers) =>
 );
 
 export const auth = betterAuth({
+  advanced: {
+    crossSubDomainCookies: {
+      domain: ".rattle.skin",
+      enabled: process.env.NODE_ENV === "production",
+    },
+    ipAddress: {
+      ipAddressHeaders: ["x-forwarded-for", "cf-connecting-ip"],
+    },
+  },
   database: drizzleAdapter(db, {
     provider: "pg",
     schema: {
