@@ -1,0 +1,19 @@
+components/layout/hero-section.tsx
+  s_75b3f378e71be3::t_20f9789616f448 64,73-75
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "2278c4407d6dfe0a9b05468d21db9baedcec067f",
+  "prompts": {},
+  "sessions": {
+    "s_75b3f378e71be3": {
+      "agent_id": {
+        "tool": "windsurf",
+        "id": "plaid-shawl",
+        "model": "unknown"
+      },
+      "human_author": "opencolin <colin@lowenberg.org>"
+    }
+  }
+}
