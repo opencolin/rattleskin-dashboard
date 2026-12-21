@@ -5,6 +5,7 @@ import {
   createOrchestrator,
   type OrchestratorMessage,
 } from "@/lib/ai/agents/orchestrator";
+import { hasAiProviderKey } from "@/lib/ai/model";
 import { auth } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { chatConversations, chatMessages } from "@/lib/db/schema";
@@ -108,6 +109,15 @@ export async function POST(req: Request) {
     return Response.json({ error: "Not found" }, { status: 404 });
   }
 
+  if (!hasAiProviderKey) {
+    return Response.json(
+      {
+        error:
+          "AI chat is not configured yet (missing OPENAI_API_KEY or OPENROUTER_API_KEY).",
+      },
+      { status: 503 }
+    );
+  }
   const orchestrator = createOrchestrator(userId);
 
   return createAgentUIStreamResponse({

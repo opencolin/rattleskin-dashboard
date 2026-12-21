@@ -1,19 +1,13 @@
-import {
-  BookOpen,
-  ExternalLink,
-  GitPullRequest,
-  Newspaper,
-} from "lucide-react";
+import { BookOpen, GitPullRequest } from "lucide-react";
 import { headers } from "next/headers";
+import Link from "next/link";
 import { redirect } from "next/navigation";
+import { DigestSubscription } from "@/components/rattle/digest-subscription";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { getSession } from "@/lib/auth";
-
-const MAIN_SITE = (
-  process.env.NEXT_PUBLIC_RATTLESKIN_URL ?? "https://rattle.skin"
-).replace(/\/+$/, "");
+import { RATTLESKIN_URL } from "@/lib/rattleskin";
 
 interface DigestHistoryRow {
   created_at: string;
@@ -36,7 +30,7 @@ interface DigestHistoryResponse {
 
 async function fetchDigestHistory(): Promise<DigestHistoryResponse | null> {
   try {
-    const res = await fetch(`${MAIN_SITE}/api/digest/history`, {
+    const res = await fetch(`${RATTLESKIN_URL}/api/digest/history`, {
       next: { revalidate: 120 },
     });
     if (!res.ok) {
@@ -69,21 +63,18 @@ export default async function DashboardDigestPage() {
             <span className="font-mono text-foreground">rattle.skin</span>.
           </p>
         </div>
-        <div className="flex items-center gap-2">
-          <Button asChild size="sm" variant="outline">
-            <a href={`${MAIN_SITE}/#digest`} rel="noreferrer" target="_blank">
-              <Newspaper className="mr-1.5 size-4" />
-              Subscribe to Email
-              <ExternalLink className="ml-1.5 size-3.5" />
-            </a>
-          </Button>
-          <Button asChild size="sm" variant="outline">
-            <a href={`${MAIN_SITE}/feed.xml`} rel="noreferrer" target="_blank">
-              RSS Feed
-            </a>
-          </Button>
-        </div>
+        <Button asChild size="sm" variant="outline">
+          <Link
+            href={`${RATTLESKIN_URL}/feed.xml`}
+            rel="noreferrer"
+            target="_blank"
+          >
+            RSS Feed
+          </Link>
+        </Button>
       </div>
+
+      <DigestSubscription email={session.user.email} />
 
       {data?.today ? (
         <Card className="scale-corner">
@@ -117,8 +108,8 @@ export default async function DashboardDigestPage() {
         <Card>
           <CardContent className="py-10 text-center text-muted-foreground text-sm">
             Could not load today&apos;s digest from{" "}
-            <span className="font-mono">{MAIN_SITE}</span>. Try refreshing in a
-            moment.
+            <span className="font-mono">{RATTLESKIN_URL}</span>. Try refreshing
+            in a moment.
           </CardContent>
         </Card>
       )}

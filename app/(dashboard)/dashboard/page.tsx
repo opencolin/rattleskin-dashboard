@@ -14,15 +14,13 @@ import {
 import { headers } from "next/headers";
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { DigestSubscription } from "@/components/rattle/digest-subscription";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { getSession } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { eventCohosts, events, rsvps } from "@/lib/db/schema";
-
-const MAIN_SITE = (
-  process.env.NEXT_PUBLIC_RATTLESKIN_URL ?? "https://rattle.skin"
-).replace(/\/+$/, "");
+import { RATTLESKIN_URL } from "@/lib/rattleskin";
 
 interface RattleOverviewCounts {
   openIssues: number;
@@ -38,8 +36,10 @@ async function fetchRattleCounts(): Promise<{
 }> {
   try {
     const [ovRes, digRes] = await Promise.all([
-      fetch(`${MAIN_SITE}/api/overview`, { next: { revalidate: 60 } }),
-      fetch(`${MAIN_SITE}/api/digest/history`, { next: { revalidate: 120 } }),
+      fetch(`${RATTLESKIN_URL}/api/overview`, { next: { revalidate: 60 } }),
+      fetch(`${RATTLESKIN_URL}/api/digest/history`, {
+        next: { revalidate: 120 },
+      }),
     ]);
     const ov = ovRes.ok
       ? ((await ovRes.json()) as { counts?: RattleOverviewCounts })
@@ -266,6 +266,8 @@ export default async function DashboardPage() {
           );
         })}
       </div>
+
+      <DigestSubscription email={session.user.email} />
 
       <div className="grid gap-4 md:grid-cols-2">
         <Card>
