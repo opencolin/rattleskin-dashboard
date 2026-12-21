@@ -1,0 +1,19 @@
+scripts/seed-events.ts
+  s_75b3f378e71be3::t_b74e322bcfe224 7-136,140,147,263
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5e4d839a3f8822304e8fb7d985ffc39adf51dc3f",
+  "prompts": {},
+  "sessions": {
+    "s_75b3f378e71be3": {
+      "agent_id": {
+        "tool": "windsurf",
+        "id": "plaid-shawl",
+        "model": "unknown"
+      },
+      "human_author": "opencolin <colin@lowenberg.org>"
+    }
+  }
+}
