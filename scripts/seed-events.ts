@@ -65,69 +65,31 @@ const RICH_DESCRIPTION_DOC = {
     },
     {
       content: [
-        {
-          content: [
-            {
-              content: [
-                { marks: [{ type: "bold" }], text: "17:00", type: "text" },
-                {
-                  text: " — Doors, pizza, and pre-bootstrapped Rattle cloud sandboxes",
-                  type: "text",
-                },
-              ],
-              type: "paragraph",
-            },
-          ],
-          type: "listItem",
-        },
-        {
-          content: [
-            {
-              content: [
-                { marks: [{ type: "bold" }], text: "17:30", type: "text" },
-                {
-                  text: " — Architecture walkthrough: Rattle MIR → AnTT → x86-model",
-                  type: "text",
-                },
-              ],
-              type: "paragraph",
-            },
-          ],
-          type: "listItem",
-        },
-        {
-          content: [
-            {
-              content: [
-                { marks: [{ type: "bold" }], text: "18:15", type: "text" },
-                { text: " — Lightning talks: ", type: "text" },
-                { marks: [{ type: "code" }], text: "proofloop", type: "text" },
-                {
-                  text: ", parser spec bugs, and open-source ports",
-                  type: "text",
-                },
-              ],
-              type: "paragraph",
-            },
-          ],
-          type: "listItem",
-        },
-        {
-          content: [
-            {
-              content: [
-                { marks: [{ type: "bold" }], text: "18:45", type: "text" },
-                {
-                  text: " — Live Proof Jam: verify a tiny parser or SIMD kernel in 60 min",
-                  type: "text",
-                },
-              ],
-              type: "paragraph",
-            },
-          ],
-          type: "listItem",
-        },
-      ],
+        ["17:00", "Doors, pizza & sandboxes"],
+        ["17:30", "Welcome & Rattle 101 Kickoff with Colin Lowenberg"],
+        ["17:45", "Luke Curley: Rind, klaw & rust2"],
+        [
+          "18:00",
+          "Ari Lerner: Verification at the byte level and inside the kernel",
+        ],
+        [
+          "18:15",
+          "Sean Smith: Formal verification for the AI code review bottleneck, followed by community demos & Q&A",
+        ],
+        ["18:45", "Live 60-minute Proof Jam"],
+        ["19:45", "Proof Jam Show & Tell + Wrap-Up"],
+      ].map(([time, label]) => ({
+        content: [
+          {
+            content: [
+              { marks: [{ type: "bold" }], text: time, type: "text" },
+              { text: ` — ${label}`, type: "text" },
+            ],
+            type: "paragraph",
+          },
+        ],
+        type: "listItem",
+      })),
       type: "bulletList",
     },
   ],
@@ -138,7 +100,7 @@ const EVENT_DATA = {
   capacity: 60,
   coverImage: "/presets/rattle-rd-01-square.jpg",
   description:
-    "A hands-on evening at Hacker House, Alamo Square, San Francisco (+ livestream) dissecting Rattle's MIR logic, AnTT's cubical tactics, and the verified AVX-512 zlib demo — followed by a live 60-minute Proof Jam.",
+    "A hands-on evening at Hacker House, Alamo Square, San Francisco (+ livestream) with Rattle 101, formal verification talks and demos, and a live 60-minute Proof Jam with show and tell.",
   endTime: new Date("2026-12-22T04:00:00Z"),
   hostId: HOST_ID,
   location: "Hacker House, Alamo Square, San Francisco",
