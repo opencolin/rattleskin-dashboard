@@ -1,6 +1,13 @@
 import { formatInTimeZone } from "date-fns-tz";
 import { and, eq, lte } from "drizzle-orm";
-import { Calendar, Globe, Lock, MapPin, Users } from "lucide-react";
+import {
+  Calendar,
+  ExternalLink,
+  Globe,
+  Lock,
+  MapPin,
+  Users,
+} from "lucide-react";
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import Image from "next/image";
@@ -474,6 +481,18 @@ export default async function PublicEventBySlugPage({
                   waitlistPosition={waitlistPosition}
                 />
               )}
+              {slug === "rattle-rd-01" ? (
+                <Button asChild className="w-full" variant="outline">
+                  <a
+                    href="https://luma.com/xunrubmk"
+                    rel="noreferrer"
+                    target="_blank"
+                  >
+                    RSVP on Luma
+                    <ExternalLink className="ml-2 size-4" />
+                  </a>
+                </Button>
+              ) : null}
               <CalendarExportButton
                 event={{
                   description: event.description,
