@@ -22,7 +22,6 @@ import {
   SidebarFooter,
   SidebarGroup,
   SidebarGroupContent,
-  SidebarGroupLabel,
   SidebarHeader,
   SidebarMenu,
   SidebarMenuButton,
@@ -31,21 +30,30 @@ import {
 } from "@/components/ui/sidebar";
 import { NavUser } from "./nav-user";
 
-const overviewItems = [
-  { icon: LayoutDashboard, title: "Dashboard", url: "/dashboard" },
-  { icon: Bot, title: "AI Chat", url: "/dashboard/chat" },
-];
-
-const eventItems = [
-  { icon: Calendar, title: "Meetings", url: "/dashboard/events" },
-  { icon: Plus, title: "Create Meeting", url: "/dashboard/events/new" },
-];
-
 const MAIN_SITE = (
   process.env.NEXT_PUBLIC_RATTLESKIN_URL ?? "https://rattle.skin"
 ).replace(/\/+$/, "");
 
-const rattleskinItems = [
+const navItems = [
+  {
+    external: false,
+    icon: LayoutDashboard,
+    title: "Dashboard",
+    url: "/dashboard",
+  },
+  { external: false, icon: Bot, title: "AI Chat", url: "/dashboard/chat" },
+  {
+    external: false,
+    icon: Calendar,
+    title: "Meetings",
+    url: "/dashboard/events",
+  },
+  {
+    external: false,
+    icon: Plus,
+    title: "Create Meeting",
+    url: "/dashboard/events/new",
+  },
   {
     external: true,
     icon: GitPullRequest,
@@ -76,11 +84,13 @@ const rattleskinItems = [
     title: "Daily Digest",
     url: "/dashboard/digest",
   },
-];
-
-const settingsItems = [
-  { icon: User, title: "Profile", url: "/dashboard/profile" },
-  { icon: Settings, title: "Settings", url: "/dashboard/settings" },
+  { external: false, icon: User, title: "Profile", url: "/dashboard/profile" },
+  {
+    external: false,
+    icon: Settings,
+    title: "Settings",
+    url: "/dashboard/settings",
+  },
 ];
 
 export function AppSidebar() {
@@ -112,66 +122,18 @@ export function AppSidebar() {
 
       <SidebarContent>
         <SidebarGroup>
-          <SidebarGroupLabel>Overview</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu className="gap-1">
-              {overviewItems.map((item) => (
-                <SidebarMenuItem key={item.title}>
-                  <SidebarMenuButton
-                    asChild
-                    isActive={pathname === item.url}
-                    tooltip={item.title}
-                  >
-                    <Link href={item.url}>
-                      <item.icon />
-                      <span>{item.title}</span>
-                    </Link>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              ))}
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
-
-        <SidebarGroup>
-          <SidebarGroupLabel>Meetings</SidebarGroupLabel>
-          <SidebarGroupContent>
-            <SidebarMenu className="gap-1">
-              {eventItems.map((item) => (
+              {navItems.map((item) => (
                 <SidebarMenuItem key={item.title}>
                   <SidebarMenuButton
                     asChild
                     isActive={
-                      pathname.startsWith(item.url) &&
-                      !eventItems.some(
-                        (other) =>
-                          other.url !== item.url &&
-                          other.url.startsWith(item.url) &&
-                          pathname.startsWith(other.url)
-                      )
+                      !item.external &&
+                      (item.url === "/dashboard"
+                        ? pathname === item.url
+                        : pathname.startsWith(item.url))
                     }
-                    tooltip={item.title}
-                  >
-                    <Link href={item.url}>
-                      <item.icon />
-                      <span>{item.title}</span>
-                    </Link>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              ))}
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
-
-        <SidebarGroup>
-          <SidebarGroupLabel>Rattleskin</SidebarGroupLabel>
-          <SidebarGroupContent>
-            <SidebarMenu className="gap-1">
-              {rattleskinItems.map((item) => (
-                <SidebarMenuItem key={item.title}>
-                  <SidebarMenuButton
-                    asChild
-                    isActive={!item.external && pathname === item.url}
                     tooltip={item.title}
                   >
                     {item.external ? (
@@ -191,33 +153,12 @@ export function AppSidebar() {
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>
-
-        <SidebarGroup>
-          <SidebarGroupLabel>Account</SidebarGroupLabel>
-          <SidebarGroupContent>
-            <SidebarMenu className="gap-1">
-              {settingsItems.map((item) => (
-                <SidebarMenuItem key={item.title}>
-                  <SidebarMenuButton
-                    asChild
-                    isActive={pathname.startsWith(item.url)}
-                    tooltip={item.title}
-                  >
-                    <Link href={item.url}>
-                      <item.icon />
-                      <span>{item.title}</span>
-                    </Link>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              ))}
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
       </SidebarContent>
 
       <SidebarFooter>
         <NavUser />
       </SidebarFooter>
+
       <SidebarRail />
     </Sidebar>
   );
