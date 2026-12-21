@@ -1,0 +1,20 @@
+scripts/seed-events.ts
+  s_575c0d1340deaf::t_8520ed0aab8f64 71-76,80,84
+  s_575c0d1340deaf::t_4303b2a447352e 81-83
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "00ed4f783809e8c0ed41755c47b07340a0e4245e",
+  "prompts": {},
+  "sessions": {
+    "s_575c0d1340deaf": {
+      "agent_id": {
+        "tool": "windsurf",
+        "id": "dawn-perfume",
+        "model": "unknown"
+      },
+      "human_author": "opencolin <colin@lowenberg.org>"
+    }
+  }
+}
