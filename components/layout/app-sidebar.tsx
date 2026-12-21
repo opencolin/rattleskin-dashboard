@@ -29,10 +29,6 @@ import {
 } from "@/components/ui/sidebar";
 import { NavUser } from "./nav-user";
 
-const MAIN_SITE = (
-  process.env.NEXT_PUBLIC_RATTLESKIN_URL ?? "https://rattle.skin"
-).replace(/\/+$/, "");
-
 const navItems = [
   {
     external: false,
@@ -48,28 +44,28 @@ const navItems = [
     url: "/dashboard/events",
   },
   {
-    external: true,
+    external: false,
     icon: GitPullRequest,
     title: "Pull Requests",
-    url: `${MAIN_SITE}/?kind=pr#queue`,
+    url: "/dashboard/prs",
   },
   {
-    external: true,
+    external: false,
     icon: CircleDot,
     title: "Issues",
-    url: `${MAIN_SITE}/?kind=issue#queue`,
+    url: "/dashboard/issues",
   },
   {
-    external: true,
+    external: false,
     icon: FolderGit2,
     title: "Watched Repos",
-    url: `${MAIN_SITE}/#repos`,
+    url: "/dashboard/repos",
   },
   {
-    external: true,
+    external: false,
     icon: Layers,
     title: "Projects",
-    url: `${MAIN_SITE}/#projects`,
+    url: "/dashboard/projects",
   },
   {
     external: false,
