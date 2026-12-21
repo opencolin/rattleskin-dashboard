@@ -76,7 +76,7 @@ export function HeroSection() {
             <Button asChild size="lg">
               <Link href="/e/rattle-rd-01">
                 <CalendarDays className="mr-2 size-4" />
-                RSVP: Tomorrow Night (Alamo Square)
+                Apply to join our Meeting
                 <ArrowRight className="ml-2 size-4" />
               </Link>
             </Button>
