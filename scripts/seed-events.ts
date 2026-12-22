@@ -69,18 +69,18 @@ const RICH_DESCRIPTION_DOC = {
         ["17:30", "Welcome & Rattle 101 Kickoff with Colin Lowenberg"],
         [
           "17:40",
+          "Ari Lerner (tinymachines / mvm): Live microVM demo + Q&A — boot from a signed kernel bundle, verify the audit log, flip one byte, and inspect the signed refusal receipt",
+        ],
+        [
+          "17:50",
           "Saad Fikri (live from Morocco): Remote demo of rattle-mac, rattle-fmt, rattle-vscode & rattle-proof-coverage",
         ],
-        ["17:50", "Luke Curley: Rind, klaw & rust2"],
         [
           "18:00",
           "Sean Smith: Formal verification for the AI code review bottleneck",
         ],
         ["18:10", "Sujay Jayakar: Live Q&A on Rattle & community feedback"],
-        [
-          "18:25",
-          "Ari Lerner (tinymachines / mvm): Live microVM demo + Q&A — boot from a signed kernel bundle, verify the audit log, flip one byte, and inspect the signed refusal receipt",
-        ],
+        ["18:25", "Luke Curley: Rind, klaw & rust2"],
         [
           "18:35",
           "Harsh Gupta (TheoricLabs): 10-minute talk + demo — using formal methods to build hardware simulators",
