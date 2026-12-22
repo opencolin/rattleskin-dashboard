@@ -30,6 +30,10 @@ const h = (level: 2 | 3, text: string) => ({
   content: [t(text)],
   type: "heading",
 });
+const q = (...content: TiptapInline[]) => ({
+  content: [p(...content)],
+  type: "blockquote",
+});
 const ul = (...items: TiptapInline[][]) => ({
   content: items.map((content) => ({
     content: [p(...content)],
@@ -43,7 +47,7 @@ const RICH_DESCRIPTION_DOC = {
     p(b("A single byte is deadly. Prove yours with Rattle.")),
     h(2, "What is Rattle?"),
     p(
-      b("Rattle"),
+      lnk("Rattle", "https://github.com/anthropics/rattle"),
       t(
         " is Anthropic's open-source research preview of a Rust-like, dependently-typed systems language built for a world where AI writes most code. Functions carry inline "
       ),
@@ -65,10 +69,10 @@ const RICH_DESCRIPTION_DOC = {
         "Honest trust boundary: Rattle is an unaudited research preview (x86-64 Linux only). The AnTT kernel, frontend lowering to MIR, x86/Linux machine model, and any FFI contracts remain part of the trusted computing base."
       )
     ),
-    h(2, "Meeting #1 Recap (Mon, Dec 21 · San Francisco + Livestream)"),
+    h(2, "Meeting #1 Recap"),
     p(
       t(
-        "Just 72 hours after Anthropic open-sourced Rattle, builders, formal-methods researchers, and systems engineers packed the Alamo Square Hacker House — and joined remotely from Morocco, India, Singapore, Australia, and beyond — for the first unofficial Rattle community meetup."
+        "Just 72 hours after Anthropic open-sourced Rattle, builders, formal-methods researchers, and systems engineers packed the Alamo Square Hacker House in San Francisco — and joined remotely from Morocco, India, Singapore, Australia, and beyond — for the first unofficial Rattle community meetup."
       )
     ),
     p(
@@ -78,185 +82,270 @@ const RICH_DESCRIPTION_DOC = {
       )
     ),
     h(3, "1. Community Hub & Rattle 101 — Colin Lowenberg"),
-    ul(
-      [
-        t("Launched "),
-        lnk("rattle.skin", "https://rattle.skin"),
-        t(
-          " as an independent, self-funded community hub (not affiliated with Anthropic) tracking Rattle repos, contributors, projects, pull requests, issues, and a subscribable daily digest."
-        ),
-      ],
-      [
-        t("Published "),
-        b("Rattle 101"),
-        t(
-          ", a quick-start guide for going from zero to writing machine-checked contracts, alongside "
-        ),
-        lnk("events.rattle.skin", "https://events.rattle.skin"),
-        t(" for community-owned meetup hosting."),
-      ]
-    ),
-    h(
-      3,
-      "2. mvm: Immutable, Bit-Verified MicroVMs — Ari Lerner (TinyMachines)"
+    p(
+      b("Links: "),
+      lnk("rattle.skin", "https://rattle.skin"),
+      t(" · "),
+      lnk("Rattle 101", "https://rattle.skin/learn"),
+      t(" · "),
+      lnk("events.rattle.skin", "https://events.rattle.skin"),
+      t(" · "),
+      lnk(
+        "opencolin/rattleskin-site",
+        "https://github.com/opencolin/rattleskin-site"
+      )
     ),
     ul(
       [
-        b("Manifest-driven isolation: "),
         t(
-          "Open-source secure container / microVM framework targeting critical infrastructure (nuclear, water, aviation/DoD, healthcare) and untrusted AI agents. Manifests declare allowed file reads, network calls, and syscalls, signing initramfs, kernel FS, and application bundles."
+          "Launched rattle.skin as an independent, self-funded community hub (not affiliated with Anthropic) tracking Rattle repositories, contributors, projects, pull requests, and issues, plus a subscribable daily digest."
         ),
       ],
       [
-        b("1-bit flip demo: "),
         t(
-          "Running on Apple Hypervisor Framework (ARM64) — with additional backends for KVM, Windows Hypervisor, Raspberry Pi, and ESP32 — Ari flipped a single bit and showed boot refusing to start. Hardware-induced bit flips are intentionally treated as fatal validation failures."
-        ),
-      ],
-      [
-        b("Rattle aspiration: "),
-        t(
-          "mvm does not use Rattle yet (demo backend is ARM64 vs. Rattle's x86-64 Linux target), but Ari wants to replace its low-level kernel/environment verification with Rattle."
+          "Published Rattle 101 (/learn) as a hands-on quick start for going from zero to writing machine-checked contracts, and deployed events.rattle.skin so the community can host meetups without handing attendee data to third-party platforms."
         ),
       ]
     ),
-    h(
-      3,
-      "3. Rattle Developer Tooling for macOS, VS Code & CI — Saad Fikri (live from Morocco)"
+    h(3, "2. mvm: Bit-Verified MicroVMs — Ari Lerner (TinyMachines)"),
+    p(
+      b("Links: "),
+      lnk("github.com/auser", "https://github.com/auser"),
+      t(" · "),
+      lnk("github.com/tinymachines", "https://github.com/tinymachines")
+    ),
+    q(
+      t(
+        "\"If any bit changes in a Docker image, it's still going to boot that Docker image... If an AI system running in a plane decides that breaking out of the execution environment is how it accomplishes its goal, we don't allow that. One bit changes — the boot doesn't launch.\""
+      )
     ),
     ul(
       [
-        c("rattle-mac"),
+        b("Critical-systems threat model: "),
         t(
-          " (v0.1.1): Single Homebrew install with pinned, precompiled artifacts (~27 MB) — no Docker, Rosetta, or stdlib rebuild. Tested on M1 Pro and M4 Pro; demo compiled and ran a verified program in 1.2 seconds."
+          "mvm targets nuclear power plants, water systems, aviation/DoD flight software, healthcare, and untrusted AI agents. A declarative manifest specifies every allowed file read, network call, and syscall, producing an immutable, replayable deployment bundle across layers 2–6 (with some layer-1 work)."
         ),
       ],
       [
-        c("rattle-vscode"),
+        b("Three-layer signing & 1-bit flip demo: "),
         t(
-          ": Live open-source VS Code extension with syntax highlighting, indentation, CodeLens, shortcuts, status bar, snippets, Doctor diagnostics, and one-click build/run."
+          "mvm signs the initramfs, kernel filesystem, and application, checking integrity pre-boot, at launch, during execution, and at shutdown. Live on Apple Hypervisor Framework (HVF / ARM64) — with additional backends for KVM, Windows Hypervisor, Raspberry Pi, and ESP32 — Ari flipped a single bit and showed boot immediately refusing to launch. Even hardware-induced bit flips (e.g., radiation) are intentionally treated as fatal validation failures."
         ),
       ],
       [
-        c("rattle-fmt"),
+        b("Rattle roadmap: "),
         t(
-          " (v0.2.0): Zero-dependency Python formatter on PyPI and integrated into VS Code (format-on-save + CI/CD check mode) for consistent indentation, contract clauses, and comments."
+          "mvm does not use Rattle yet because its demo backend runs on ARM64 while Rattle currently targets x86-64 Linux, but Ari wants to eventually replace mvm's kernel and environment verification layer with a Rattle subsystem."
         ),
       ],
       [
-        c("rattle-proof-coverage"),
+        b("Q&A on formal verification vs. unit tests: "),
         t(
-          ": Scans repositories to identify functions with contracts, verified functions, and verification gaps. Installs via Homebrew and ships with a GitHub Action."
+          "Contrasted writing exhaustive test scripts to guess every rare edge case (like embedded hardware near power lines) against proving an input/output invariant up front."
         ),
       ]
     ),
-    h(
-      3,
-      "4. Rind, rust2 & klaw: Proofs as a Performance Superpower — Luke Curley (Kixel)"
+    h(3, "3. macOS, VS Code & CI Tooling — Saad Fikri (live from Morocco)"),
+    p(
+      b("Links: "),
+      lnk("github.com/saadfikri", "https://github.com/saadfikri"),
+      t(" · "),
+      lnk("rattle-mac", "https://github.com/saadfikri/rattle-mac"),
+      t(" · "),
+      lnk("rattle-vscode", "https://github.com/saadfikri/rattle-vscode"),
+      t(" · "),
+      lnk("rattle-fmt", "https://github.com/saadfikri/rattle-fmt"),
+      t(" · "),
+      lnk(
+        "rattle-proof-coverage",
+        "https://github.com/saadfikri/rattle-proof-coverage"
+      )
+    ),
+    q(
+      t(
+        '"Keeping formal contracts readable and consistently formatted is important for human developers — and for AI agents. Whether the code is written by a developer or generated by an agent, formatting and proof coverage tell you what\'s actually verified."'
+      )
     ),
     ul(
       [
-        b("Rind (Lean-verified crypto): "),
+        lnk("rattle-mac (v0.1.1)", "https://github.com/saadfikri/rattle-mac"),
         t(
-          "Models assembly in Lean to prove output correctness, constant-time execution, memory safety, and secret cleanup — reporting 2x OpenSSL and 1.3x aws-lc-rs (2–3x faster on tiny records). Currently replacing LLM-generated axioms with vendor manuals (Intel/ARM/s2n-bignum) and supplementing with Valgrind checks."
+          ": Installs via a single Homebrew command using pinned, precompiled artifacts (~27 MB) — no Docker, no Rosetta, and no rebuilding the standard library. Tested on Apple M1 Pro and M4 Pro; live demo compiled and ran a verified program returning 30 from 10 + 20 in 1.2 seconds."
+        ),
+      ],
+      [
+        lnk("rattle-vscode", "https://github.com/saadfikri/rattle-vscode"),
+        t(
+          ": Live open-source VS Code extension with syntax highlighting, indentation, CodeLens, keyboard shortcuts, status bar, snippets, Doctor diagnostics, and one-click build and run."
+        ),
+      ],
+      [
+        lnk("rattle-fmt (v0.2.0)", "https://github.com/saadfikri/rattle-fmt"),
+        t(
+          ": Zero-dependency Python formatter distributed via PyPI and integrated directly into VS Code (format-on-save or command palette). Formats indentation, contract clauses, comments, and whitespace, and ships a CI/CD check mode that reports issues without mutating source files."
+        ),
+      ],
+      [
+        lnk(
+          "rattle-proof-coverage",
+          "https://github.com/saadfikri/rattle-proof-coverage"
+        ),
+        t(
+          ": Scans repositories to report which functions carry formal contracts, which are verified, and where verification gaps remain — installable via Homebrew and now shipping as a GitHub Action."
+        ),
+      ]
+    ),
+    h(3, "4. Rind, rust2 & klaw — Luke Curley (Kixel)"),
+    p(
+      b("Links: "),
+      lnk("github.com/kixelated", "https://github.com/kixelated"),
+      t(" · "),
+      lnk("kixel.me", "https://kixel.me"),
+      t(" · "),
+      lnk("rust2.kixel.me", "https://rust2.kixel.me"),
+      t(" · "),
+      lnk("moq.dev", "https://moq.dev")
+    ),
+    q(
+      t(
+        "\"The power of formal correctness is not just that it's correct — it's that it's correct, therefore it's fast. A test says A=6 and B=18 passes; fuzzing checks random values; a formal proof says for all possible A and all possible B, it passes.\""
+      )
+    ),
+    ul(
+      [
+        b("Rind (Lean-verified cryptography): "),
+        t(
+          "Public drop-in cryptography library modeling assembly instructions in Lean (using Aeneas + assembly semantics) to prove output correctness, constant-time execution (zero secret-dependent branches), memory safety, panic freedom, and secret zeroing. Reported 2x faster than OpenSSL and 1.3x faster than aws-lc-rs — and 2–3x faster on tiny records via aggressive specialization. Currently replacing LLM-generated base axioms with vendor manuals (Intel, ARM, and AWS s2n-bignum) while keeping Valgrind constant-time checks as a Swiss-cheese backstop."
         ),
       ],
       [
         b("rust2 (One Rust codebase → every language): "),
         t(
-          "Uses MIR analysis to prove nonblocking calls so Python FFI keeps the GIL (simple getters dropped from 1,800 ns to 120 ns) and generated TypeScript emits conditional dispose() calls matching Rust's drop rules."
+          "Analyzes Rust MIR to prove functions never block, acquire a mutex, or make a syscall. For Python FFI, that lets calls keep the GIL instead of unlocking/relocking every call — dropping simple getters from 1,800 ns to 120 ns. For TypeScript, it translates Rust's MIR conditional drop rules into immediate dispose() calls instead of waiting for garbage collection."
         ),
       ],
       [
-        b("klaw: "),
+        b("klaw (Distributed-systems model checker): "),
         t(
-          "Rust state-machine model checker (TLC-like) for distributed systems and async code — catching mutex re-acquisition bugs and checking eventual consistency on a gossip protocol. Links at "
+          "A TLC-like state-machine explorer in Rust for async/networking code — catching edge cases like re-acquiring a held mutex and verifying eventual consistency for a gossip protocol. Trade-off: state explosion bounds depth, whereas Lean proofs quantify over all inputs."
         ),
-        lnk("kixel.me", "https://kixel.me"),
-        t(" and "),
-        lnk("rust2.kixel.me", "https://rust2.kixel.me"),
-        t("."),
       ]
     ),
-    h(
-      3,
-      "5. Cycle-Aware GPU Timing & Hardware Simulation in Lean — Harsh Gupta (TheoricLabs)"
+    h(3, "5. GPU Timing in Lean — Harsh Gupta (TheoricLabs)"),
+    p(
+      b("Links: "),
+      lnk("github.com/hargup", "https://github.com/hargup"),
+      t(" · "),
+      lnk("x.com/hargup13", "https://x.com/hargup13")
+    ),
+    q(
+      t(
+        '"The thesis is that almost 100% of the correctness and optimization signal you get from running on real GPUs, you can recover from a CPU-based simulation of the hardware in Lean — in a couple of seconds instead of hours."'
+      )
     ),
     ul(
       [
-        b("CPU-based GPU simulator: "),
+        b("Hardware-free RL environments: "),
         t(
-          "Targets H100, H200, B200, and B300 to recover nearly 100% of kernel correctness and timing signals without hardware in the loop."
+          "Models GPU assembly in Lean targeting H100, H200, B200, and B300 so ML models and inference optimizers can evaluate CUDA/PTX/Triton kernels without hardware in the loop."
         ),
       ],
       [
-        b("Loop folding & speed: "),
+        b("From toy SIMT model to loop folding: "),
         t(
-          "Instead of stepping instruction-by-instruction for hours, loop folding simulates kernels in a couple of seconds. Paired with Inkling, KernelBench pass rates rose from 46% to 75% without real GPUs."
+          "Walked through a 4-core SIMT model (64 FP32 registers of length 4, 1 MB RAM) running a 4x4 matmul at 1 cycle per instruction, then added a program counter and branching so a 10-line vector program executes 1,540 instructions. Rather than stepping cycle-by-cycle for hours like Accel-Sim or GPGPU-Sim, loop folding exploits program structure to run in a couple of seconds."
         ),
       ],
       [
-        b("Lean types & precision: "),
+        b("Benchmark lift & safety guarantees: "),
         t(
-          "Lean types enforce register and VRAM bounds; state machines verify read-before-write invariants. Timing is cycle-aware (reverse-engineered from SASS; unmodeled cache effects can cause variance), and precision starts in real arithmetic before layering FP32/BF16 accumulator and ULP checks."
+          "Paired with Inkling, KernelBench pass rates jumped from 46% to 75% without real GPUs. Lean types enforce register and VRAM bounds at compile time, while the state machine checks properties like read-before-write."
+        ),
+      ],
+      [
+        b("Precision, SASS & multi-warp contention: "),
+        t(
+          "Timing is cycle-aware rather than cycle-accurate (reverse-engineered from SASS; unmodeled cache effects explain remaining variance). Precision starts in real arithmetic before layering FP32/BF16 accumulator and ULP checks, and concurrent warp contention is modeled deterministically under explicit hardware assumptions."
         ),
       ]
     ),
-    h(
-      3,
-      "6. Where Does the Spec Come From? — Yoshiki Takashima (Pramaana Labs)"
+    h(3, "6. Readable Formal Specs — Yoshiki Takashima (Pramaana Labs)"),
+    p(
+      b("Links: "),
+      lnk("github.com/YoshikiTakashima", "https://github.com/YoshikiTakashima"),
+      t(" · "),
+      lnk("pramaanalabs.ai", "https://pramaanalabs.ai")
+    ),
+    q(
+      t(
+        '"Proofs are code, specs are code, and code is really cheap. What about confidence? We don\'t want two separate artifacts — an informal English summary and a formal Lean proof that silently diverge. We want them to be the same thing."'
+      )
     ),
     ul(
       [
         b("The spec bottleneck: "),
         t(
-          "Coding agents are driving down proof costs, leaving domain formalization and specification as the real bottleneck — and risking silent drift between formal Lean proofs and natural-language summaries."
+          "Formalization has three phases: (1) domain formalization, (2) formal query/spec, and (3) proof. Coding agents are rapidly driving down phase 3, leaving phases 1 and 2 as the real slog — especially when LLMs formalize and informalize back with subtle drift."
         ),
       ],
       [
         b("Controlled English → Lean (Promea): "),
         t(
-          "Compiles a readable subset of English and restricted proof syntax to Lean so non-programmer domain experts can audit and scale large formalizations (personal and corporate tax filing). Vague legal concepts like 'reasonable' and 'good faith' start as variables and grow into precedent-shaped decision trees maintained over time."
+          "Pramaana's controlled-English language compiles directly to Lean (e.g., 'worker W is a high-wage earner if wage W > 50,000') alongside restricted proof syntax that non-programmers can audit. That lets domain experts divide-and-conquer large formalizations like personal and corporate tax filing."
+        ),
+      ],
+      [
+        b("Formalizing vague legal concepts: "),
+        t(
+          "Terms like 'reasonable' and 'good faith' start as variables and incrementally grow into precedent-shaped decision trees — treating formalizations as living code maintained over time rather than a one-shot artifact."
         ),
       ]
     ),
-    h(
-      3,
-      "7. Open Q&A with Rattle Co-Creator — Sujay Jayakar (Anthropic, Applied Formal Methods)"
+    h(3, "7. Open Q&A — Sujay Jayakar (Anthropic, Rattle Co-Creator)"),
+    p(
+      b("Links: "),
+      lnk("anthropics/rattle", "https://github.com/anthropics/rattle"),
+      t(" · "),
+      lnk("github.com/sujayakar", "https://github.com/sujayakar")
+    ),
+    q(
+      t(
+        "\"Formal methods can prove that your code is 100% correct with respect to the wrong spec. Spend a lot of time reading the specs — 'vibe-speccing' is not a recipe for great results yet.\""
+      )
     ),
     ul(
       [
         b("Status & DevEx: "),
         t(
-          "Rattle is an early research preview (framed like the artifact accompanying an academic paper) — building from source currently takes 4–6 hours and dozens of GBs of disk, and the team is actively working on developer experience. When Saad asked about official macOS ARM64 support and offered to align his community port, Sujay was enthusiastic about staying in touch and teased 'stay tuned.'"
+          "Built by a 3-person team (Applied Formal Methods at Anthropic) and released early as a research preview — framed like the artifact accompanying an academic paper. Building from source currently takes 4–6 hours and dozens of GBs of disk, and DevEx is actively being worked on. When Saad asked about official macOS ARM64 support and offered to align his community port, Sujay was enthusiastic about staying in touch and teased 'stay tuned.'"
         ),
       ],
       [
-        b("Why a new language: "),
+        b("Why a new language instead of layering on Rust/LLVM: "),
         t(
-          "Avoiding Rust/LLVM backwards-compatibility constraints makes formal modeling dramatically cleaner — e.g., eliminating 'angelic non-determinism' on integer-to-pointer casts (exposed provenance) by requiring proofs of the target allocation."
+          "Avoiding backwards-compatibility baggage makes formal modeling an order of magnitude cleaner. In C/Rust/LLVM, one-past-the-end pointers and exposed provenance force 'angelic non-determinism' when casting an integer back to a pointer; Rattle simply requires proving which allocation you're returning to."
         ),
       ],
       [
         b("Compositionality & scale: "),
         t(
-          "Verifies per-function proofs against an architecture-independent MIR with no UB, lowers them through a verified compiler to x86-64, and stitches them at link time — using opacity, incrementality, and distributed Bazel builds so recheck cost scales with the size of a change."
+          "Instead of grinding on a monolithic binary, Rattle verifies each function against an architecture-independent MIR with no UB, lowers per-function proofs through a verified compiler to x86-64, and stitches them together at link time. Opacity, incrementality, and distributed Bazel builds are designed so recheck cost scales with the size of a change, not the whole repo."
         ),
       ],
       [
-        b("Targets & spec decoupling: "),
+        b("Targets & spec-to-implementation decoupling: "),
         t(
-          "Built for systems code (kernels, JITs, runtimes, compilers) with memory safety out of the box. Separates mathematical specs from aggressive implementations — from a SIMD/multithreaded ray tracer down to proving Carmack's fast inverse square root within ~1 part in 500 across f32. IEEE 754 f32/f64 supports both deterministic NaN-free proofs and opt-in NaN nondeterminism for speed."
+          "Targets systems code (kernels, JITs, language runtimes, verified compilers) with memory safety out of the box. Separates mathematical specs from optimized implementations — from a ray tracer refining the rendering equation down to SIMD/multithreaded floats, to proving Carmack's fast inverse square root bit-hack accurate within ~1 part in 500 across f32. IEEE 754 f32/f64 supports both deterministic NaN-free proofs and opt-in NaN nondeterminism for speed; inline assembly is available (some AVX-512 models missed the initial release)."
         ),
       ],
       [
-        b("Honest weaknesses & call to action: "),
+        b("Honest weaknesses & community call to action: "),
         t(
-          "A proof can pass 100% against the wrong spec — 'vibe-speccing' isn't reliable yet and AnTT contracts remain hard to read. Sujay's ask to the community: pick a domain you know well, try proving properties you'd normally unit- or property-test, and report every paper cut on GitHub or X."
+          "Contract readability in AnTT remains tough for non-experts, and execution quality / industry-wide security impact by 2027 are the real bar (open-sourced chip semantics are meant to help Rust and other languages too). Sujay's challenge: pick a domain you know best, try proving properties you'd normally unit- or property-test, and report every paper cut on GitHub or X."
         ),
       ]
     ),
-    h(2, "On Deck for Meeting #2 — Projects & Speaker Shortlist"),
+    h(2, "On Deck for Meeting #2 — Speaker Shortlist"),
     ul(
       [
         b("Robert Schwentker (Sandbox Labs): "),
@@ -264,43 +353,56 @@ const RICH_DESCRIPTION_DOC = {
           "Agent Heist Rattle",
           "https://github.com/schwentker/agent-heist-rattle"
         ),
+        t(" ("),
+        lnk("@schwentker", "https://github.com/schwentker"),
         t(
-          " — 'The proof passed & that vault still got robbed.' Two small vault gates in Rattle where omitting the fee from the spec lets the proof pass while $10.01 drains from a $10.00 vault."
+          ") — 'The proof passed & that vault still got robbed.' Two small vault gates in Rattle where omitting the fee from the spec lets the proof pass while $10.01 drains from a $10.00 vault — demoing the robbery, the fix, and lessons learned about writing specs."
         ),
       ],
       [
         b("Sean Smith (Toolkit): "),
+        lnk("@seanwessmith", "https://github.com/seanwessmith"),
         t(
-          "Formal verification as a solution to the AI code review bottleneck."
+          " — Formal verification as a solution to the AI code review bottleneck."
         ),
       ],
       [
         b("Rob Jellinghaus: "),
-        t("Specification as extensible conceptual interface."),
+        lnk("@RobJellinghaus", "https://github.com/RobJellinghaus"),
+        t(" — Specification as extensible conceptual interface."),
       ],
       [
         b("Ayush Kumar (Cloudflare, remote): "),
-        t("Verified and deterministic gates for agent-generated code."),
+        lnk("@COLONAYUSH", "https://github.com/COLONAYUSH"),
+        t(" — Verified and deterministic gates for agent-generated code."),
       ],
       [
         b("Yacine El Haddad (CNRS & Inria): "),
-        t("Proof search and reconstruction in Rattle."),
+        lnk("@elhaddadyacine", "https://github.com/elhaddadyacine"),
+        t(" — Proof search and reconstruction in Rattle."),
       ],
       [
         b("Carmen Lok (Meta / Red Hat vLLM maintainer): "),
-        t("Invariants on systems code in SIMD kernels."),
+        lnk("@carmenlok", "https://github.com/carmenlok"),
+        t(" — Invariants on systems code in SIMD kernels."),
       ],
       [
         b("More topics & follow-ups: "),
+        t("Elias Federl (Rattle in Rust simulation harnesses), "),
+        lnk("Dylan Rosario", "https://github.com/soltrinox"),
         t(
-          "Elias Federl (Rattle in Rust simulation harnesses), Dylan Rosario (information-theoretic proofs), plus updates from Ari Lerner (mvm), Saad Fikri (rattle-mac / proof coverage), and Luke Curley (Rind)."
+          " (information-theoretic proofs), plus updates from Ari Lerner (mvm), Saad Fikri (rattle-mac / proof coverage), and Luke Curley (Rind)."
         ),
       ]
     ),
     p(
       it(
-        "Want a 10-minute slot at Rattle R&D Meeting #2? Submit your project on rattle.skin or watch events.rattle.skin for the next date."
-      )
+        "Want a 10-minute slot at Rattle R&D Meeting #2? Submit your project on "
+      ),
+      lnk("rattle.skin", "https://rattle.skin"),
+      it(" or watch "),
+      lnk("events.rattle.skin", "https://events.rattle.skin"),
+      it(" for the next date.")
     ),
   ],
   type: "doc",
@@ -430,16 +532,16 @@ async function seed() {
 
   if (ev) {
     await Promise.all(
-      APPLICATION_QUESTIONS.map((q) =>
+      APPLICATION_QUESTIONS.map((question) =>
         db
           .insert(eventQuestions)
-          .values({ ...q, eventId: ev.id })
+          .values({ ...question, eventId: ev.id })
           .onConflictDoUpdate({
             set: {
-              label: q.label,
-              order: q.order,
-              required: q.required,
-              type: q.type,
+              label: question.label,
+              order: question.order,
+              required: question.required,
+              type: question.type,
             },
             target: eventQuestions.id,
           })
@@ -448,7 +550,7 @@ async function seed() {
   }
 
   console.log(
-    "Synced Rattle Research & Development Meeting (/e/rattle-rd-01) with Meeting #1 recap and 7 application questions."
+    "Synced Rattle Research & Development Meeting (/e/rattle-rd-01) with expanded recap, quotes, links, and Meeting #2 shortlist."
   );
 }
 

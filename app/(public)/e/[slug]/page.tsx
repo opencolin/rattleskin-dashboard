@@ -15,6 +15,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CalendarExportButton } from "@/components/events/calendar-export-button";
 import { CopyLinkButton } from "@/components/events/copy-link-button";
+import { EventOutline } from "@/components/events/event-outline";
 import { RichTextRenderer } from "@/components/events/rich-text-renderer";
 import { RsvpButton } from "@/components/events/rsvp-button";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -45,6 +46,7 @@ import {
   buildBreadcrumbJsonLd,
   buildEventJsonLd,
 } from "@/lib/seo/structured-data";
+import { extractRichTextOutline } from "@/lib/utils/rich-text-outline";
 
 const appUrl = getAppUrl();
 
@@ -251,6 +253,10 @@ export default async function PublicEventBySlugPage({
   const remainingAttendeeCount = approvedCount - visibleAttendees.length;
   const startTime = new Date(event.startTime);
   const endTime = event.endTime ? new Date(event.endTime) : null;
+  const isPastEvent = (endTime ?? startTime) < new Date();
+  const outline = event.richDescription
+    ? extractRichTextOutline(event.richDescription)
+    : [];
   const showDirectionsLink =
     !!event.location && (event.type === "in_person" || event.type === "hybrid");
 
@@ -464,48 +470,52 @@ export default async function PublicEventBySlugPage({
         </div>
 
         <div className="space-y-4 md:sticky md:top-24">
-          <Card>
-            <CardContent className="space-y-4 pt-6">
-              {session?.user?.id === event.host.id ? (
-                <p className="text-center text-muted-foreground text-sm">
-                  You are the host of this event
-                </p>
-              ) : (
-                <RsvpButton
-                  autoRegister={register === "1"}
-                  currentRsvpStatus={currentRsvpStatus}
-                  eventId={event.id}
-                  eventSlug={slug}
-                  questions={questions}
-                  requiresApproval={event.requiresApproval}
-                  waitlistPosition={waitlistPosition}
+          {isPastEvent && outline.length > 0 ? (
+            <EventOutline items={outline} />
+          ) : (
+            <Card>
+              <CardContent className="space-y-4 pt-6">
+                {session?.user?.id === event.host.id ? (
+                  <p className="text-center text-muted-foreground text-sm">
+                    You are the host of this event
+                  </p>
+                ) : (
+                  <RsvpButton
+                    autoRegister={register === "1"}
+                    currentRsvpStatus={currentRsvpStatus}
+                    eventId={event.id}
+                    eventSlug={slug}
+                    questions={questions}
+                    requiresApproval={event.requiresApproval}
+                    waitlistPosition={waitlistPosition}
+                  />
+                )}
+                {slug === "rattle-rd-01" ? (
+                  <Button asChild className="w-full" variant="outline">
+                    <a
+                      href="https://luma.com/xunrubmk"
+                      rel="noreferrer"
+                      target="_blank"
+                    >
+                      RSVP on Luma
+                      <ExternalLink className="ml-2 size-4" />
+                    </a>
+                  </Button>
+                ) : null}
+                <CalendarExportButton
+                  event={{
+                    description: event.description,
+                    endTime: event.endTime?.toISOString() ?? null,
+                    id: event.id,
+                    location: event.location,
+                    slug: event.slug,
+                    startTime: event.startTime.toISOString(),
+                    title: event.title,
+                  }}
                 />
-              )}
-              {slug === "rattle-rd-01" ? (
-                <Button asChild className="w-full" variant="outline">
-                  <a
-                    href="https://luma.com/xunrubmk"
-                    rel="noreferrer"
-                    target="_blank"
-                  >
-                    RSVP on Luma
-                    <ExternalLink className="ml-2 size-4" />
-                  </a>
-                </Button>
-              ) : null}
-              <CalendarExportButton
-                event={{
-                  description: event.description,
-                  endTime: event.endTime?.toISOString() ?? null,
-                  id: event.id,
-                  location: event.location,
-                  slug: event.slug,
-                  startTime: event.startTime.toISOString(),
-                  title: event.title,
-                }}
-              />
-            </CardContent>
-          </Card>
+              </CardContent>
+            </Card>
+          )}
         </div>
       </div>
     </div>
