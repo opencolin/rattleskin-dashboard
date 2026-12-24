@@ -1,5 +1,5 @@
 import { format } from "date-fns";
-import { and, desc, eq, gte, inArray, or } from "drizzle-orm";
+import { and, count, desc, eq, gte, inArray, or } from "drizzle-orm";
 import {
   Calendar,
   CalendarCheck,
@@ -7,9 +7,11 @@ import {
   Clock,
   FolderGit2,
   GitPullRequest,
-  Layers,
   Newspaper,
   ShieldCheck,
+  Ticket,
+  UserCheck,
+  Users,
 } from "lucide-react";
 import { headers } from "next/headers";
 import Link from "next/link";
@@ -20,39 +22,24 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { getSession } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { eventCohosts, events, rsvps } from "@/lib/db/schema";
-import { RATTLESKIN_URL } from "@/lib/rattleskin";
+import {
+  fetchRattleContributors,
+  fetchRattleOverview,
+  RATTLESKIN_URL,
+} from "@/lib/rattleskin";
 
-interface RattleOverviewCounts {
-  openIssues: number;
-  openPrs: number;
-  projects: number;
-  repos: number;
-  subscribers: number;
-}
-
-async function fetchRattleCounts(): Promise<{
-  counts: RattleOverviewCounts | null;
-  digestCount: number | null;
-}> {
+async function fetchDigestCount(): Promise<number | null> {
   try {
-    const [ovRes, digRes] = await Promise.all([
-      fetch(`${RATTLESKIN_URL}/api/overview`, { next: { revalidate: 60 } }),
-      fetch(`${RATTLESKIN_URL}/api/digest/history`, {
-        next: { revalidate: 120 },
-      }),
-    ]);
-    const ov = ovRes.ok
-      ? ((await ovRes.json()) as { counts?: RattleOverviewCounts })
-      : null;
-    const dig = digRes.ok
-      ? ((await digRes.json()) as { history?: unknown[] })
-      : null;
-    return {
-      counts: ov?.counts ?? null,
-      digestCount: Array.isArray(dig?.history) ? dig.history.length : null,
-    };
+    const res = await fetch(`${RATTLESKIN_URL}/api/digest/history`, {
+      next: { revalidate: 120 },
+    });
+    if (!res.ok) {
+      return null;
+    }
+    const data = (await res.json()) as { history?: unknown[] };
+    return Array.isArray(data.history) ? data.history.length : null;
   } catch {
-    return { counts: null, digestCount: null };
+    return null;
   }
 }
 
@@ -63,24 +50,20 @@ export default async function DashboardPage() {
   }
 
   const now = new Date();
-  // Pending RSVPs on events the user hosts or co-hosts.
-  const pendingWhere = and(
-    eq(rsvps.status, "pending"),
-    or(
-      inArray(
-        rsvps.eventId,
-        db
-          .select({ id: events.id })
-          .from(events)
-          .where(eq(events.hostId, session.user.id))
-      ),
-      inArray(
-        rsvps.eventId,
-        db
-          .select({ id: eventCohosts.eventId })
-          .from(eventCohosts)
-          .where(eq(eventCohosts.userId, session.user.id))
-      )
+  const managedRsvps = or(
+    inArray(
+      rsvps.eventId,
+      db
+        .select({ id: events.id })
+        .from(events)
+        .where(eq(events.hostId, session.user.id))
+    ),
+    inArray(
+      rsvps.eventId,
+      db
+        .select({ id: eventCohosts.eventId })
+        .from(eventCohosts)
+        .where(eq(eventCohosts.userId, session.user.id))
     )
   );
 
@@ -88,9 +71,11 @@ export default async function DashboardPage() {
     allEvents,
     upcomingEvents,
     pendingRsvps,
-    pendingCount,
+    rsvpTotals,
     cohostingRows,
-    rattleData,
+    overview,
+    leaderboard,
+    digestCount,
   ] = await Promise.all([
     db.query.events.findMany({
       columns: { id: true },
@@ -107,18 +92,24 @@ export default async function DashboardPage() {
     db.query.rsvps.findMany({
       limit: 5,
       orderBy: [desc(rsvps.createdAt)],
-      where: pendingWhere,
+      where: and(managedRsvps, eq(rsvps.status, "pending")),
       with: {
         event: { columns: { title: true } },
         user: { columns: { name: true } },
       },
     }),
-    db.$count(rsvps, pendingWhere),
+    db
+      .select({ status: rsvps.status, total: count() })
+      .from(rsvps)
+      .where(managedRsvps)
+      .groupBy(rsvps.status),
     db.query.eventCohosts.findMany({
       where: eq(eventCohosts.userId, session.user.id),
       with: { event: true },
     }),
-    fetchRattleCounts(),
+    fetchRattleOverview(),
+    fetchRattleContributors(),
+    fetchDigestCount(),
   ]);
 
   const cohostingEvents = cohostingRows.map((r) => r.event);
@@ -142,65 +133,69 @@ export default async function DashboardPage() {
       description: "Meetings you host or co-host",
       icon: Calendar,
       title: "Total Meetings",
-      value: (allEvents.length + cohostingEvents.length).toString(),
+      value: allEvents.length + cohostingEvents.length,
     },
     {
       description: "Meetings happening soon",
       icon: Clock,
       title: "Upcoming",
-      value: (upcomingEvents.length + upcomingCohosted.length).toString(),
+      value: upcomingEvents.length + upcomingCohosted.length,
+    },
+    {
+      description: "All RSVPs to meetings you host or co-host",
+      icon: Ticket,
+      title: "Registrations",
+      value: rsvpTotals.reduce((sum, row) => sum + row.total, 0),
+    },
+    {
+      description: "Approved RSVPs to those meetings",
+      icon: UserCheck,
+      title: "Attendees",
+      value: rsvpTotals.find((row) => row.status === "approved")?.total ?? 0,
     },
     {
       description: "Awaiting your approval",
       icon: CalendarCheck,
       title: "Pending RSVPs",
-      value: pendingCount.toString(),
+      value: rsvpTotals.find((row) => row.status === "pending")?.total ?? 0,
     },
   ];
 
   const rattleMetrics = [
     {
       description: "Open PRs across watched repos",
-      external: false,
       href: "/dashboard/prs",
       icon: GitPullRequest,
       title: "Pull Requests",
-      value: rattleData.counts ? rattleData.counts.openPrs.toString() : "—",
+      value: overview?.counts.openPrs,
     },
     {
       description: "Open issues for review",
-      external: false,
       href: "/dashboard/issues",
       icon: CircleDot,
       title: "Issues",
-      value: rattleData.counts ? rattleData.counts.openIssues.toString() : "—",
+      value: overview?.counts.openIssues,
     },
     {
-      description: "Repositories tracked live",
-      external: false,
-      href: "/dashboard/repos",
-      icon: FolderGit2,
-      title: "Watched Repos",
-      value: rattleData.counts ? rattleData.counts.repos.toString() : "—",
-    },
-    {
-      description: "Community projects listed",
-      external: false,
+      description: "Community projects and watched repositories",
       href: "/dashboard/projects",
-      icon: Layers,
-      title: "Projects",
-      value: rattleData.counts ? rattleData.counts.projects.toString() : "—",
+      icon: FolderGit2,
+      title: "Projects & Repos",
+      value: overview?.counts.projects,
+    },
+    {
+      description: "GitHub activity and project credits",
+      href: "/dashboard/contributors",
+      icon: Users,
+      title: "Contributors",
+      value: leaderboard?.contributors.length,
     },
     {
       description: "Archived daily rollups",
-      external: false,
       href: "/dashboard/digest",
       icon: Newspaper,
       title: "Daily Digest",
-      value:
-        rattleData.digestCount === null
-          ? "—"
-          : rattleData.digestCount.toString(),
+      value: digestCount,
     },
   ];
 
@@ -213,7 +208,7 @@ export default async function DashboardPage() {
         </p>
       </div>
 
-      <div className="grid gap-4 md:grid-cols-3">
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
         {stats.map((stat) => (
           <Card key={stat.title}>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
@@ -223,7 +218,9 @@ export default async function DashboardPage() {
               <stat.icon className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
-              <div className="font-bold text-2xl">{stat.value}</div>
+              <div className="font-bold text-2xl">
+                {stat.value.toLocaleString("en")}
+              </div>
               <p className="text-muted-foreground text-xs">
                 {stat.description}
               </p>
@@ -232,13 +229,10 @@ export default async function DashboardPage() {
         ))}
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-        {rattleMetrics.map((metric) => {
-          const card = (
-            <Card
-              className="h-full transition-colors hover:border-primary/60"
-              key={metric.title}
-            >
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
+        {rattleMetrics.map((metric) => (
+          <Link className="block" href={metric.href} key={metric.title}>
+            <Card className="h-full transition-colors hover:border-primary/60">
               <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                 <CardTitle className="font-medium text-sm">
                   {metric.title}
@@ -247,24 +241,15 @@ export default async function DashboardPage() {
               </CardHeader>
               <CardContent>
                 <div className="font-bold font-mono text-2xl">
-                  {metric.value}
+                  {metric.value?.toLocaleString("en") ?? "—"}
                 </div>
                 <p className="text-muted-foreground text-xs">
                   {metric.description}
                 </p>
               </CardContent>
             </Card>
-          );
-          return metric.external ? (
-            <a className="block" href={metric.href} key={metric.title}>
-              {card}
-            </a>
-          ) : (
-            <Link className="block" href={metric.href} key={metric.title}>
-              {card}
-            </Link>
-          );
-        })}
+          </Link>
+        ))}
       </div>
 
       <DigestSubscription email={session.user.email} />

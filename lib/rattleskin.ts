@@ -1,3 +1,5 @@
+import { z } from "zod";
+
 export const RATTLESKIN_URL = (
   process.env.NEXT_PUBLIC_RATTLESKIN_URL ?? "https://rattle.skin"
 ).replace(/\/+$/, "");
@@ -36,12 +38,55 @@ export interface RattleProject {
   category: string;
   created_at: string;
   description: string;
+  forks: number | null;
   id: number;
+  language: string | null;
   name: string;
   proof_boundary: string;
   proof_notes: string | null;
+  repo_full_name: string | null;
   repo_url: string;
+  stars: number | null;
   tagline: string;
+}
+
+const GITHUB_HANDLE = /^[a-z\d-]+$/i;
+
+const contributorLeaderboard = z.object({
+  contributors: z.array(
+    z.object({
+      commits: z.number(),
+      issues: z.number(),
+      name: z.string().regex(GITHUB_HANDLE),
+      pullRequests: z.number(),
+      rank: z.number().nullable(),
+      score: z.number(),
+    })
+  ),
+  coverage: z.object({
+    activitySynced: z.number(),
+    synced: z.number(),
+    watched: z.number(),
+  }),
+  refreshing: z.boolean(),
+});
+
+export type RattleLeaderboard = z.infer<typeof contributorLeaderboard>;
+
+export async function fetchRattleContributors(): Promise<RattleLeaderboard | null> {
+  try {
+    const res = await fetch(`${RATTLESKIN_URL}/api/contributors`, {
+      next: { revalidate: 60 },
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!res.ok) {
+      return null;
+    }
+    const result = contributorLeaderboard.safeParse(await res.json());
+    return result.success ? result.data : null;
+  } catch {
+    return null;
+  }
 }
 
 export interface RattleOverview {

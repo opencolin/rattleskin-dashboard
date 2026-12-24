@@ -10,5 +10,5 @@ export default async function DashboardProjectsPage() {
     redirect("/sign-in");
   }
   const overview = await fetchRattleOverview();
-  return <ProjectsView initialProjects={overview?.projects ?? []} />;
+  return <ProjectsView initialProjects={overview?.projects ?? null} />;
 }

@@ -7,11 +7,11 @@ import {
   CircleDot,
   FolderGit2,
   GitPullRequest,
-  Layers,
   LayoutDashboard,
   Newspaper,
   Settings,
   User,
+  Users,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -59,14 +59,14 @@ const navItems = [
   {
     external: false,
     icon: FolderGit2,
-    title: "Watched Repos",
-    url: "/dashboard/repos",
+    title: "Projects & Repos",
+    url: "/dashboard/projects",
   },
   {
     external: false,
-    icon: Layers,
-    title: "Projects",
-    url: "/dashboard/projects",
+    icon: Users,
+    title: "Contributors",
+    url: "/dashboard/contributors",
   },
   {
     external: false,

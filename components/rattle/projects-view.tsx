@@ -1,9 +1,18 @@
 "use client";
 
-import { ExternalLink, Loader2, Plus } from "lucide-react";
+import {
+  ExternalLink,
+  FolderGit2,
+  GitFork,
+  Loader2,
+  Plus,
+  Star,
+} from "lucide-react";
+import Link from "next/link";
 import { type FormEvent, useMemo, useState } from "react";
 import { toast } from "sonner";
 import { LangSelect } from "@/components/rattle/lang-select";
+import { RepoActions } from "@/components/rattle/repo-actions";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -11,12 +20,14 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import {
+  type RattleLang,
   useRattleLang,
   useRattleTranslate,
 } from "@/hooks/use-rattle-translate";
 import type { RattleOverview, RattleProject } from "@/lib/rattleskin";
 
 const LEADING_AT = /^@/;
+const WEB_URL = /^https?:\/\//i;
 
 const CATEGORIES = [
   "Verified Systems",
@@ -47,12 +58,46 @@ function proofPrefix(boundary: string): string {
   return "◇";
 }
 
+function RepoStats({
+  project,
+  lang,
+}: {
+  project: RattleProject;
+  lang: RattleLang;
+}) {
+  const { stars, forks, language } = project;
+  if (typeof stars !== "number" && typeof forks !== "number" && !language) {
+    return null;
+  }
+
+  return (
+    <div className="flex flex-wrap gap-2 font-mono text-xs">
+      {typeof stars === "number" ? (
+        <Badge variant="secondary">
+          <Star aria-hidden="true" className="size-3 text-primary" />
+          {stars.toLocaleString(lang)}
+          <span className="sr-only"> stars</span>
+        </Badge>
+      ) : null}
+      {typeof forks === "number" ? (
+        <Badge variant="secondary">
+          <GitFork aria-hidden="true" className="size-3" />
+          {forks.toLocaleString(lang)}
+          <span className="sr-only"> forks</span>
+        </Badge>
+      ) : null}
+      {language ? <Badge variant="outline">{language}</Badge> : null}
+    </div>
+  );
+}
+
 export function ProjectsView({
   initialProjects,
 }: {
-  initialProjects: RattleProject[];
+  initialProjects: RattleProject[] | null;
 }) {
-  const [projects, setProjects] = useState<RattleProject[]>(initialProjects);
+  const [directory, setDirectory] = useState(initialProjects);
+  const [loadFailed, setLoadFailed] = useState(initialProjects === null);
   const [showForm, setShowForm] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [name, setName] = useState("");
@@ -64,11 +109,34 @@ export function ProjectsView({
   const [proofNotes, setProofNotes] = useState("");
   const [authorHandle, setAuthorHandle] = useState("");
   const { lang, setLang } = useRattleLang();
+  const projects = useMemo(
+    () =>
+      (directory ?? []).toSorted(
+        (a, b) =>
+          (b.stars ?? -1) - (a.stars ?? -1) || a.name.localeCompare(b.name)
+      ),
+    [directory]
+  );
   const projTexts = useMemo(
     () => projects.flatMap((p) => [p.tagline, p.description, p.proof_notes]),
     [projects]
   );
   const tr = useRattleTranslate(projTexts, lang);
+
+  async function refresh() {
+    try {
+      const res = await fetch("/api/rattle/overview", { cache: "no-store" });
+      if (!res.ok) {
+        setLoadFailed(true);
+        return;
+      }
+      const { projects: updated } = (await res.json()) as RattleOverview;
+      setDirectory(updated);
+      setLoadFailed(false);
+    } catch {
+      setLoadFailed(true);
+    }
+  }
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
@@ -94,11 +162,6 @@ export function ProjectsView({
         toast.error(data.error || "Could not add project");
         return;
       }
-      const ovRes = await fetch("/api/rattle/overview");
-      if (ovRes.ok) {
-        const ov = (await ovRes.json()) as RattleOverview;
-        setProjects(ov.projects);
-      }
       setName("");
       setTagline("");
       setRepoUrl("");
@@ -106,6 +169,7 @@ export function ProjectsView({
       setProofNotes("");
       setShowForm(false);
       toast.success("Project added to Rattleskin!");
+      await refresh();
     } catch {
       toast.error("Failed to submit project");
     } finally {
@@ -118,19 +182,29 @@ export function ProjectsView({
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="font-normal font-serif text-3xl text-foreground">
-            Projects
+            Projects &amp; Repos
           </h1>
           <p className="mt-1 text-muted-foreground text-sm">
-            Community Rattle libraries, tools, and verified benchmarks with
-            explicit proof boundaries.
+            Explore community projects, proof boundaries, and the repositories
+            watched for pull requests, issues, and digests.
           </p>
         </div>
         <div className="flex items-center gap-2">
           <LangSelect lang={lang} onChange={setLang} />
-          <Button onClick={() => setShowForm((v) => !v)} size="sm">
-            <Plus className="mr-1.5 size-4" />
-            {showForm ? "Cancel" : "Add Project"}
-          </Button>
+          {showForm ? (
+            <Button
+              onClick={() => setShowForm(false)}
+              size="sm"
+              variant="ghost"
+            >
+              Cancel
+            </Button>
+          ) : (
+            <Button onClick={() => setShowForm(true)} size="sm">
+              <Plus className="size-4" />
+              Add Project
+            </Button>
+          )}
         </div>
       </div>
 
@@ -238,7 +312,7 @@ export function ProjectsView({
               <div className="md:col-span-2">
                 <Button disabled={submitting} type="submit">
                   {submitting ? (
-                    <Loader2 className="mr-2 size-4 animate-spin" />
+                    <Loader2 className="mr-2 size-4 motion-safe:animate-spin" />
                   ) : null}
                   Publish Project
                 </Button>
@@ -246,6 +320,29 @@ export function ProjectsView({
             </form>
           </CardContent>
         </Card>
+      ) : null}
+
+      <RepoActions onRefresh={refresh} />
+
+      {loadFailed ? (
+        <div className="flex flex-wrap items-center gap-3">
+          <p className="text-muted-foreground text-sm" role="status">
+            Could not refresh projects and repositories.
+          </p>
+          <Button onClick={refresh} size="sm" variant="outline">
+            Retry
+          </Button>
+        </div>
+      ) : null}
+
+      {directory?.length === 0 ? (
+        <div className="space-y-2 rounded-md border p-6">
+          <FolderGit2 className="size-5 text-muted-foreground" />
+          <h2 className="font-medium">No projects or repos yet</h2>
+          <p className="text-muted-foreground text-sm">
+            Add a project or watch a GitHub repository to start the directory.
+          </p>
+        </div>
       ) : null}
 
       <div className="grid gap-4 md:grid-cols-2">
@@ -257,7 +354,7 @@ export function ProjectsView({
             key={proj.id}
           >
             <CardHeader className="flex flex-row items-start justify-between gap-3 pb-2">
-              <div>
+              <div className="min-w-0">
                 <div className="mb-2 flex flex-wrap items-center gap-1.5">
                   <Badge
                     className="font-mono text-[11px]"
@@ -274,8 +371,11 @@ export function ProjectsView({
                       {proj.category}
                     </Badge>
                   ) : null}
+                  {proj.repo_full_name ? (
+                    <Badge variant="outline">Watched</Badge>
+                  ) : null}
                 </div>
-                <CardTitle className="font-normal font-serif text-2xl">
+                <CardTitle className="break-words font-normal font-serif text-2xl">
                   {proj.name}
                 </CardTitle>
                 {proj.tagline ? (
@@ -284,15 +384,17 @@ export function ProjectsView({
                   </p>
                 ) : null}
               </div>
-              <a
-                className="inline-flex shrink-0 items-center gap-1 rounded border border-border px-2 py-1 font-mono text-xs hover:border-primary/60"
-                href={proj.repo_url}
-                rel="noreferrer"
-                target="_blank"
-              >
-                Repo
-                <ExternalLink className="size-3" />
-              </a>
+              {WEB_URL.test(proj.repo_url) ? (
+                <Link
+                  className="inline-flex shrink-0 items-center gap-1 rounded border border-border px-2 py-1 font-mono text-xs hover:border-primary/60"
+                  href={proj.repo_url}
+                  rel="noreferrer"
+                  target="_blank"
+                >
+                  Repo
+                  <ExternalLink className="size-3" />
+                </Link>
+              ) : null}
             </CardHeader>
             <CardContent className="space-y-2">
               <p className="text-muted-foreground text-sm leading-relaxed">
@@ -308,6 +410,7 @@ export function ProjectsView({
                   @{proj.author_handle.replace(LEADING_AT, "")}
                 </p>
               ) : null}
+              <RepoStats lang={lang} project={proj} />
             </CardContent>
           </Card>
         ))}
